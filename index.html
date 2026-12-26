@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Esteban Rodríguez — Predial, Desarrollo, SIG &amp; Datos</title>
-<meta name="description" content="Portafolio de Jaime Esteban Rodríguez Niño: Ingeniero Catastral y Geodesta, especialista en Geomática, SIG, análisis de datos, desarrollo y docencia.">
+<meta name="description" content="Proyectos de Jaime Esteban Rodríguez Niño: Ingeniero Catastral y Geodesta, especialista en Geomática, SIG, análisis de datos, desarrollo y docencia.">
 <meta name="author" content="Jaime Esteban Rodríguez Niño">
 <meta name="theme-color" content="#e7e2d6">
 <meta property="og:title" content="Jaime Esteban Rodríguez Niño — Catastro, SIG &amp; Datos">
-<meta property="og:description" content="Catastro, SIG, datos y código. Portafolio profesional de Jaime Esteban Rodríguez Niño.">
+<meta property="og:description" content="Catastro, SIG, datos y código. Proyectos profesionales de Jaime Esteban Rodríguez Niño.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -999,7 +999,7 @@
     .cert strong { font-size: 0.77rem; line-height: 1.25; display: block; }
     .cert--wide { grid-column: 1 / -1; }
 
-    /* ---------- Portafolio ---------- */
+    /* ---------- Proyectos ---------- */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .filter {
         font-family: var(--mono);
@@ -1053,7 +1053,6 @@
     }
     [data-category="notebook"] .proj-head { background: var(--olive); }
     [data-category="analysis"] .proj-head { background: var(--denim); }
-    [data-category="prototype"] .proj-head { background: var(--clay); }
     [data-category="map"] .proj-head { background: var(--slate); }
     .proj-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .proj-body h3 { margin: 0; font-size: 0.97rem; line-height: 1.25; }
@@ -1066,7 +1065,9 @@
         border-radius: 5px;
         padding: 2px 6px;
         background: var(--paper);
+        transition: background 0.15s, transform 0.15s;
     }
+    .tag:hover { background: var(--olive); transform: translateY(-1px); }
     .proj-foot {
         display: flex;
         justify-content: space-between;
@@ -1404,7 +1405,7 @@
             <a href="#experiencia" data-open="experiencia"><span class="n">01</span>Experiencia</a>
             <a href="#docencia" data-open="docencia"><span class="n">02</span>Docencia</a>
             <a href="#educacion" data-open="educacion"><span class="n">03</span>Educación</a>
-            <a href="#portafolio" data-open="portafolio"><span class="n">04</span>Portafolio</a>
+            <a href="#proyectos" data-open="proyectos"><span class="n">04</span>Proyectos</a>
             <a href="#habilidades" data-open="habilidades"><span class="n">05</span>Habilidades</a>
         </nav>
         <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
@@ -1570,7 +1571,7 @@
             <a href="#experiencia" data-open="experiencia">01 · Experiencia</a>
             <a href="#docencia" data-open="docencia">02 · Docencia</a>
             <a href="#educacion" data-open="educacion">03 · Educación</a>
-            <a href="#portafolio" data-open="portafolio">04 · Portafolio</a>
+            <a href="#proyectos" data-open="proyectos">04 · Proyectos</a>
             <a href="#habilidades" data-open="habilidades">05 · Habilidades</a>
         </nav>
     </section>
@@ -1881,102 +1882,65 @@
             </div>
         </section>
 
-        <!-- Portafolio -->
-        <section class="block block--slate" id="portafolio">
+        <!-- Proyectos -->
+        <section class="block block--slate" id="proyectos">
             <h2 class="block-head-wrap">
-                <button class="block-head" type="button" data-toggle aria-expanded="false" aria-controls="panel-portafolio">
+                <button class="block-head" type="button" data-toggle aria-expanded="false" aria-controls="panel-proyectos">
                     <span class="block-num">04</span>
                     <span class="block-title">
                         <span class="kicker">Cosas que he construido</span>
-                        <span class="block-h">Portafolio</span>
+                        <span class="block-h">Proyectos</span>
                     </span>
                     <span class="block-meta">
-                        <span>proyectos</span>
+                        <span>3 publicados</span>
                         <span class="plus" aria-hidden="true">+</span>
                     </span>
                 </button>
             </h2>
-            <div class="panel" id="panel-portafolio">
+            <div class="panel" id="panel-proyectos">
                 <div class="panel-inner">
                     <div class="panel-pad">
                         <div class="filters" role="group" aria-label="Filtrar proyectos por categoría">
                             <button class="filter is-active" type="button" data-filter="all">Todos</button>
+                            <button class="filter" type="button" data-filter="analysis">Dashboards</button>
+                            <button class="filter" type="button" data-filter="map">Visores SIG</button>
                             <button class="filter" type="button" data-filter="notebook">Notebooks</button>
-                            <button class="filter" type="button" data-filter="analysis">Análisis</button>
-                            <button class="filter" type="button" data-filter="prototype">Prototipos</button>
-                            <button class="filter" type="button" data-filter="map">Mapas</button>
                         </div>
 
                         <div class="proj-grid">
-                            <div class="proj-wrap" data-category="notebook">
-                                <article class="proj">
-                                    <div class="proj-head"><span>Notebook</span><span>01</span></div>
-                                    <div class="proj-body">
-                                        <h3>Análisis Espacial con GeoPandas</h3>
-                                        <p>Notebook de Jupyter para análisis de datos espaciales con GeoPandas, Shapely y Matplotlib.</p>
-                                        <div class="tags"><span class="tag">Python</span><span class="tag">GeoPandas</span><span class="tag">Jupyter</span></div>
-                                    </div>
-                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver notebook ↗</a><span class="proj-ext">.ipynb</span></div>
-                                </article>
-                            </div>
-
                             <div class="proj-wrap" data-category="analysis">
                                 <article class="proj">
-                                    <div class="proj-head"><span>Análisis</span><span>02</span></div>
+                                    <div class="proj-head"><span>Dashboard</span><span>01</span></div>
                                     <div class="proj-body">
-                                        <h3>Dashboard Power BI — Catastro</h3>
-                                        <p>Tablero de control interactivo para visualización de datos catastrales y estadísticas de predios.</p>
-                                        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SQL</span></div>
+                                        <h3>Observatorio Deportivo · Antioquia</h3>
+                                        <p>Tablero interactivo con datos abiertos (2021–2025) de los Juegos Deportivos Institucionales Departamentales: filtros por año, etapa y género, gráficos, ranking y descarga CSV.</p>
+                                        <div class="tags"><span class="tag">Datos abiertos</span><span class="tag">API Socrata</span><span class="tag">Chart.js</span><span class="tag">JavaScript</span></div>
                                     </div>
-                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver dashboard ↗</a><span class="proj-ext">.pbix</span></div>
-                                </article>
-                            </div>
-
-                            <div class="proj-wrap" data-category="prototype">
-                                <article class="proj">
-                                    <div class="proj-head"><span>Prototipo</span><span>03</span></div>
-                                    <div class="proj-body">
-                                        <h3>Geoportal Web — Puerto Boyacá</h3>
-                                        <p>Prototipo de geoportal para visualización de información catastral con herramientas libres.</p>
-                                        <div class="tags"><span class="tag">OpenLayers</span><span class="tag">GeoServer</span><span class="tag">PostGIS</span></div>
-                                    </div>
-                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver prototipo ↗</a><span class="proj-ext">web</span></div>
+                                    <div class="proj-foot"><a class="proj-link" href="https://estebanrn5.github.io/observatorio-deportivo-antioquia/" target="_blank" rel="noopener">Ver dashboard ↗</a><span class="proj-ext">en vivo</span></div>
                                 </article>
                             </div>
 
                             <div class="proj-wrap" data-category="map">
                                 <article class="proj">
-                                    <div class="proj-head"><span>Mapa</span><span>04</span></div>
+                                    <div class="proj-head"><span>Visor SIG</span><span>02</span></div>
                                     <div class="proj-body">
-                                        <h3>Mapa de Amenazas — Barrancabermeja</h3>
-                                        <p>Mapa temático de amenazas, riesgos y vulnerabilidad con análisis multicriterio.</p>
-                                        <div class="tags"><span class="tag">QGIS</span><span class="tag">Multicriterio</span><span class="tag">Cartografía</span></div>
+                                        <h3>Visor de Peajes de Colombia</h3>
+                                        <p>Visor geográfico de los peajes de la Red Vial Nacional: filtros por administrador, territorial y tarifa, agrupación de puntos, capas y ficha por peaje.</p>
+                                        <div class="tags"><span class="tag">Leaflet</span><span class="tag">SIG</span><span class="tag">API Socrata</span><span class="tag">INVIAS</span></div>
                                     </div>
-                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver mapa ↗</a><span class="proj-ext">.qgz</span></div>
+                                    <div class="proj-foot"><a class="proj-link" href="https://estebanrn5.github.io/visor-peajes-colombia/visor-peajes-colombia.html" target="_blank" rel="noopener">Ver visor ↗</a><span class="proj-ext">en vivo</span></div>
                                 </article>
                             </div>
 
                             <div class="proj-wrap" data-category="notebook">
                                 <article class="proj">
-                                    <div class="proj-head"><span>Notebook</span><span>05</span></div>
+                                    <div class="proj-head"><span>Notebook</span><span>03</span></div>
                                     <div class="proj-body">
-                                        <h3>Automatización de Procesos Catastrales</h3>
-                                        <p>Scripts y notebooks para automatizar procesos de actualización catastral.</p>
-                                        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Automatización</span></div>
+                                        <h3>Segmentación de datos con Machine Learning</h3>
+                                        <p>Notebook en Google Colab con un ejercicio de segmentación de datos aplicando técnicas de Machine Learning.</p>
+                                        <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Segmentación</span><span class="tag">Google Colab</span></div>
                                     </div>
-                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver notebook ↗</a><span class="proj-ext">.ipynb</span></div>
-                                </article>
-                            </div>
-
-                            <div class="proj-wrap" data-category="analysis">
-                                <article class="proj">
-                                    <div class="proj-head"><span>Análisis</span><span>06</span></div>
-                                    <div class="proj-body">
-                                        <h3>Consultas Espaciales en PostGIS</h3>
-                                        <p>Colección de consultas SQL espaciales para análisis de datos catastrales.</p>
-                                        <div class="tags"><span class="tag">PostGIS</span><span class="tag">SQL</span><span class="tag">Spatial</span></div>
-                                    </div>
-                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver consultas ↗</a><span class="proj-ext">.sql</span></div>
+                                    <div class="proj-foot"><a class="proj-link" href="https://colab.research.google.com/drive/1v8pSFeY3YPPfK5q4rG8VbCQYopUbbpTY?authuser=1" target="_blank" rel="noopener">Ver notebook ↗</a><span class="proj-ext">.ipynb</span></div>
                                 </article>
                             </div>
                         </div>
@@ -2155,7 +2119,7 @@
         });
     });
 
-    // ---------- Filtros del portafolio ----------
+    // ---------- Filtros de proyectos ----------
     var filters = document.querySelectorAll('.filter');
     filters.forEach(function (button) {
         button.addEventListener('click', function () {
@@ -2172,13 +2136,6 @@
                     item.classList.add('pop');
                 }
             });
-        });
-    });
-
-    // Placeholders del portafolio
-    document.querySelectorAll('[data-soon]').forEach(function (link) {
-        link.addEventListener('click', function (event) {
-            event.preventDefault();
         });
     });
 

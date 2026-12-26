@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esteban Rodríguez — Predial, Desarrollo, SIG &amp; Datos</title>
+<meta name="description" content="Portafolio de Jaime Esteban Rodríguez Niño: Ingeniero Catastral y Geodesta, especialista en Geomática, SIG, análisis de datos, desarrollo y docencia.">
+<meta name="author" content="Jaime Esteban Rodríguez Niño">
+<meta name="theme-color" content="#e7e2d6">
+<meta property="og:title" content="Jaime Esteban Rodríguez Niño — Catastro, SIG &amp; Datos">
+<meta property="og:description" content="Catastro, SIG, datos y código. Portafolio profesional de Jaime Esteban Rodríguez Niño.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<noscript>
+<style>
+    .panel { grid-template-rows: 1fr !important; visibility: visible !important; }
+    .panel-inner { overflow: visible !important; }
+    .block-head { cursor: default; }
+    .plus { display: none; }
+    .console-tabs { display: none; }
+    .cursor { display: none; }
+</style>
+</noscript>
+<style>
+    :root {
+        --paper: #e7e2d6;
+        --white: #faf7f0;
+        --ink: #14181a;
+        --muted: #5b6058;
+        --rust: #d0603a;
+        --olive: #a9b742;
+        --denim: #6f92b0;
+        --clay: #c07a5f;
+        --slate: #858dab;
+        --ochre: #d3a041;
+        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: radial-gradient(rgba(20, 24, 26, 0.13) 1px, transparent 1px);
+        background-size: 24px 24px;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.5;
+    }
+
+    ::selection { background: var(--olive); color: var(--ink); }
+
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+
+    .wrap { width: min(1180px, calc(100% - 44px)); margin-inline: auto; }
+
+    .skip {
+        position: absolute;
+        left: 12px;
+        top: -60px;
+        z-index: 200;
+        background: var(--olive);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-family: var(--mono);
+        font-size: 11px;
+        text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    /* ---------- Ticker ---------- */
+    .ticker {
+        position: relative;
+        z-index: 2;
+        background: var(--ink);
+        color: var(--olive);
+        border-bottom: 2.5px solid var(--ink);
+        overflow: hidden;
+        padding: 7px 0;
+    }
+    .ticker-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 36s linear infinite;
+    }
+    .ticker-set {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        padding-right: 26px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    .ticker-set i { font-style: normal; color: var(--rust); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- Topbar ---------- */
+    .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: var(--paper);
+        border-bottom: 2.5px solid var(--ink);
+        transition: box-shadow 0.2s;
+    }
+    .topbar-inner {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-height: 64px;
+        position: relative;
+    }
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+        flex: 0 0 auto;
+    }
+    .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        background: var(--rust);
+        border: 2.5px solid var(--ink);
+        border-radius: 9px;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 13px;
+        box-shadow: 3px 3px 0 var(--ink);
+        transform: rotate(-4deg);
+    }
+    .brand-name {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        font-weight: 500;
+    }
+    .brand-name b { font-weight: 600; }
+
+    .nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+    .nav a {
+        font-family: var(--mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        color: var(--ink);
+        padding: 9px 10px;
+        border-radius: 7px;
+        border: 2px solid transparent;
+        transition: background 0.15s, border-color 0.15s;
+    }
+    .nav a:hover { background: var(--olive); border-color: var(--ink); }
+    .nav a .n { color: var(--muted); font-size: 9px; margin-right: 3px; }
+
+    .burger {
+        display: none;
+        margin-left: auto;
+        width: 42px;
+        height: 38px;
+        background: var(--white);
+        border: 2.5px solid var(--ink);
+        border-radius: 8px;
+        box-shadow: 3px 3px 0 var(--ink);
+        cursor: pointer;
+        padding: 9px 8px;
+    }
+    .burger span {
+        display: block;
+        height: 2px;
+        background: var(--ink);
+        margin: 4px 0;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+    .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 52px 0 26px; position: relative; z-index: 1; overflow: hidden; }
+    .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        gap: 38px;
+        align-items: start;
+    }
+    .hero-main, .hero-side { min-width: 0; }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        border: 2px solid var(--ink);
+        background: var(--white);
+        border-radius: 999px;
+        padding: 6px 12px;
+        box-shadow: 2px 2px 0 var(--ink);
+        margin: 0 0 22px;
+        flex-wrap: wrap;
+        row-gap: 4px;
+        max-width: 100%;
+    }
+    .pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #1f9d4a;
+        border: 1px solid var(--ink);
+        animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+    .status .sep { color: var(--muted); }
+
+    h1 {
+        margin: 0 0 18px;
+        font-size: clamp(3rem, 7.4vw, 5.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+        font-weight: 800;
+    }
+    .mark {
+        display: inline-block;
+        background: var(--olive);
+        border: 2.5px solid var(--ink);
+        box-shadow: 5px 5px 0 var(--ink);
+        padding: 0 0.08em 0.02em;
+        transform: rotate(-1.5deg);
+        line-height: 1.02;
+    }
+
+    .role {
+        margin: 0 0 16px;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+    .role-alt { color: var(--ink); font-weight: 600; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .chip {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--white);
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        padding: 6px 12px;
+        box-shadow: 2px 2px 0 var(--ink);
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .chip:nth-child(2) { background: var(--denim); }
+    .chip:nth-child(3) { background: var(--clay); }
+    .chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        text-decoration: none;
+        padding: 12px 18px;
+        border: 2.5px solid var(--ink);
+        border-radius: 10px;
+        background: var(--white);
+        color: var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        transition: transform 0.15s, box-shadow 0.15s, background 0.15s, color 0.15s;
+        cursor: pointer;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn-ink { background: var(--ink); color: var(--paper); }
+    .btn-ink:hover { background: var(--olive); color: var(--ink); }
+    .btn-olive { background: var(--olive); }
+
+    .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        margin-bottom: 24px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+    }
+    .contact-row a, .contact-row > span {
+        color: var(--ink);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+    .contact-row a:hover { background: var(--olive); }
+    .c-label {
+        font-size: 8.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 2px 5px;
+        border-radius: 3px;
+    }
+
+    .summary {
+        background: var(--white);
+        border: 2.5px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 5px 5px 0 var(--ink);
+        padding: 20px 22px;
+    }
+    .summary-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #9c3a12;
+        margin-bottom: 8px;
+    }
+    .summary p {
+        margin: 0 0 10px;
+        text-align: justify;
+        font-size: 0.9rem;
+        line-height: 1.68;
+        color: #343830;
+    }
+    .summary p:last-child { margin-bottom: 0; }
+    .summary strong { color: var(--ink); }
+    .summary mark { background: var(--olive); color: var(--ink); padding: 0 2px; }
+
+    /* ---------- Ficha ---------- */
+    .hero-side { display: flex; flex-direction: column; gap: 30px; }
+    .ficha {
+        position: relative;
+        width: 100%;
+        background: var(--white);
+        border: 2.5px solid var(--ink);
+        border-radius: 18px;
+        box-shadow: 8px 8px 0 var(--ink);
+        transform: rotate(1.2deg);
+        transition: transform 0.25s;
+        margin-top: 6px;
+    }
+    .ficha:hover { transform: rotate(0); }
+    .sticker {
+        position: absolute;
+        top: -16px;
+        right: -14px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--rust);
+        border: 2.5px solid var(--ink);
+        display: grid;
+        place-items: center;
+        font-family: var(--mono);
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        transform: rotate(12deg);
+        z-index: 2;
+        box-shadow: 3px 3px 0 var(--ink);
+    }
+    .ficha-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 10px 14px;
+        border-radius: 14px 14px 0 0;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+    }
+    .ficha-head span:last-child { margin-right: 42px; }
+    .ficha-map { padding: 12px; border-bottom: 2px solid var(--ink); background: var(--paper); }
+    .ficha-map svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 2px solid var(--ink);
+        border-radius: 9px;
+        background: var(--paper);
+    }
+    .ficha-rows {
+        margin: 0;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 12px;
+    }
+    .ficha-rows > div { display: flex; flex-direction: column; gap: 1px; }
+    .ficha-rows dt {
+        font-family: var(--mono);
+        font-size: 8.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+    }
+    .ficha-rows dd { margin: 0; font-size: 0.8rem; font-weight: 600; }
+    .ficha-rows .ok { color: #147a34; }
+
+    .console-caption {
+        margin: 2px 14px 6px;
+        font-family: var(--mono);
+        font-size: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #9c3a12;
+    }
+    .ficha-console {
+        margin: 0 12px;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--mono);
+    }
+    .console-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 9px;
+        background: #23282b;
+        border-bottom: 1.5px solid rgba(231, 226, 214, 0.22);
+        font-size: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(231, 226, 214, 0.72);
+    }
+    .console-bar .dot {
+        flex: 0 0 auto;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--olive);
+    }
+    .console-tabs {
+        margin-left: auto;
+        display: flex;
+        gap: 3px;
+    }
+    .ctab {
+        font-family: var(--mono);
+        font-size: 8px;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 4px 6px;
+        border: 1px solid rgba(231, 226, 214, 0.35);
+        border-radius: 5px;
+        background: transparent;
+        color: rgba(231, 226, 214, 0.78);
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .ctab:hover { border-color: var(--olive); color: var(--paper); }
+    .ctab.is-active {
+        background: var(--olive);
+        border-color: var(--olive);
+        color: var(--ink);
+        font-weight: 600;
+    }
+    .ctab:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+    .console-body {
+        display: grid;
+        margin: 0;
+        padding: 9px 10px 6px;
+        font-family: inherit;
+        font-size: 9.5px;
+        line-height: 1.62;
+    }
+    .console-view {
+        grid-area: 1 / 1;
+        margin: 0;
+        font-family: inherit;
+        font-size: inherit;
+        line-height: inherit;
+        white-space: pre;
+        overflow-x: auto;
+        scrollbar-width: none;
+        visibility: hidden;
+    }
+    .console-view::-webkit-scrollbar { display: none; }
+    .console-view.is-active {
+        visibility: visible;
+        animation: viewIn 0.22s ease both;
+    }
+    @keyframes viewIn {
+        from { opacity: 0; transform: translateY(3px); }
+        to { opacity: 1; transform: none; }
+    }
+    .console-body .p { color: var(--olive); }
+    .console-body .h { color: rgba(231, 226, 214, 0.62); }
+    .console-body .r { color: var(--ochre); }
+    .console-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 10px 8px;
+        font-size: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+        color: rgba(231, 226, 214, 0.6);
+    }
+    .foot-py { color: rgba(231, 226, 214, 0.62); }
+    .cursor {
+        display: inline-block;
+        width: 5px;
+        height: 10px;
+        background: var(--olive);
+        vertical-align: -1px;
+        animation: blink 1.1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .barcode {
+        height: 42px;
+        margin: 12px 14px 0;
+        background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 8px, transparent 8px 12px, var(--ink) 12px 13px, transparent 13px 18px);
+        border-radius: 2px;
+        opacity: 0.9;
+    }
+    .ficha-code {
+        margin: 6px 14px 14px;
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        text-align: right;
+    }
+    .side-note {
+        width: 100%;
+        background: var(--white);
+        border: 2.5px solid var(--ink);
+        border-radius: 14px;
+        box-shadow: 5px 5px 0 var(--ink);
+        padding: 16px 18px;
+        transform: rotate(-1.1deg);
+        transition: transform 0.2s;
+    }
+    .side-note:hover { transform: rotate(0); }
+    .side-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #9c3a12;
+    }
+    .side-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 7px; }
+    .side-badges span {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        border: 1.5px solid var(--ink);
+        background: var(--paper);
+        border-radius: 5px;
+        padding: 3px 7px;
+    }
+    .side-note p {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+    }
+
+    /* ---------- Stats ---------- */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 34px;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+    }
+    .stat {
+        background: var(--white);
+        border: 2.5px solid var(--ink);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 4px 4px 0 var(--ink);
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .stat:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .stat strong { display: block; font-size: 2rem; line-height: 1; letter-spacing: -0.04em; }
+    .stat span {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+    }
+    .stat--olive { background: var(--olive); }
+    .stat--denim { background: var(--denim); }
+    .stat--clay { background: var(--clay); }
+
+    /* ---------- Index strip ---------- */
+    .index-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        padding: 22px 0 0;
+        position: relative;
+        z-index: 1;
+    }
+    .index-label {
+        font-family: var(--mono);
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+        margin-right: 4px;
+    }
+    .index-strip a {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+        text-decoration: none;
+        border: 1.7px solid var(--ink);
+        background: var(--white);
+        border-radius: 999px;
+        padding: 5px 10px;
+        transition: background 0.15s, transform 0.15s;
+    }
+    .index-strip a:hover { background: var(--olive); transform: translateY(-1px); }
+
+    /* ---------- Sections ---------- */
+    .sections {
+        padding: 42px 0 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        position: relative;
+        z-index: 1;
+    }
+    .block {
+        background: var(--white);
+        border: 2.5px solid var(--ink);
+        border-radius: 18px;
+        box-shadow: 7px 7px 0 var(--ink);
+        overflow: hidden;
+        scroll-margin-top: 88px;
+    }
+    .block-head-wrap { margin: 0; }
+    .block-head {
+        width: 100%;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        background: transparent;
+        border: 0;
+        border-bottom: 0;
+        text-align: left;
+        cursor: pointer;
+        color: var(--ink);
+        font-family: inherit;
+    }
+    .block.open .block-head { border-bottom: 2.5px solid var(--ink); }
+    .block--olive .block-head { background: var(--olive); }
+    .block--denim .block-head { background: var(--denim); }
+    .block--clay .block-head { background: var(--clay); }
+    .block--slate .block-head { background: var(--slate); }
+    .block--ochre .block-head { background: var(--ochre); }
+    .block-head:hover .plus { transform: rotate(90deg); }
+
+    .block-num {
+        font-family: var(--mono);
+        font-size: 2.2rem;
+        font-weight: 600;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 2px var(--ink);
+        letter-spacing: -0.06em;
+    }
+    @supports not (-webkit-text-stroke: 1px var(--ink)) {
+        .block-num { color: var(--ink); }
+    }
+    .kicker {
+        display: block;
+        font-family: var(--mono);
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        opacity: 1;
+        margin-bottom: 2px;
+    }
+    .block-h {
+        display: block;
+        font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+    }
+    .block-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+    }
+    .plus {
+        width: 34px;
+        height: 34px;
+        border: 2.5px solid var(--ink);
+        border-radius: 50%;
+        background: var(--white);
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        line-height: 1;
+        font-family: var(--mono);
+        font-weight: 500;
+        transition: transform 0.25s, background 0.2s, color 0.2s;
+    }
+    .block.open .plus { transform: rotate(45deg); background: var(--ink); color: var(--paper); }
+
+    .panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        transition: grid-template-rows 0.38s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.38s;
+    }
+    .panel.open { grid-template-rows: 1fr; visibility: visible; }
+    .panel-inner { overflow: hidden; min-height: 0; }
+    .panel-pad { padding: 22px; }
+
+    /* ---------- Experience ---------- */
+    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .exp-card {
+        background: var(--white);
+        border: 2px solid var(--ink);
+        border-radius: 13px;
+        box-shadow: 3px 3px 0 var(--ink);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    }
+    .exp-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .exp-card.is-current { background: #eef1d8; }
+    .exp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+    .exp-id {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.06em;
+        color: var(--ink);
+    }
+    .exp-tag {
+        font-family: var(--mono);
+        font-size: 8.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        background: var(--olive);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        padding: 2px 7px;
+        font-weight: 600;
+    }
+    .exp-card h3 { margin: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+    .company {
+        margin: 0;
+        font-size: 0.83rem;
+        font-weight: 600;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .company::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        background: var(--rust);
+        border: 1.5px solid var(--ink);
+        display: inline-block;
+        flex: 0 0 auto;
+        transform: translateY(-1px);
+    }
+    .period {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+    }
+    .exp-card p.desc { margin: 6px 0 0; font-size: 0.84rem; line-height: 1.55; color: #3b3f38; }
+
+    .history-toggle {
+        width: 100%;
+        margin-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--paper);
+        border: 2.5px dashed var(--ink);
+        border-radius: 11px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        color: var(--ink);
+        transition: background 0.2s;
+    }
+    .history-toggle:hover { background: var(--olive); }
+    .history-toggle .h-left { display: flex; align-items: center; gap: 8px; }
+    .h-ic { font-size: 16px; line-height: 1; }
+    .hist-pad { padding-top: 14px; }
+
+    /* ---------- Docencia ---------- */
+    .teach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .teach-card {
+        background: var(--white);
+        border: 2px solid var(--ink);
+        border-radius: 13px;
+        box-shadow: 3px 3px 0 var(--ink);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .teach-card:nth-child(2) { transform: rotate(0.7deg); }
+    .teach-card:nth-child(3) { transform: rotate(-0.7deg); }
+    .teach-card:hover { transform: rotate(0) translateY(-3px); box-shadow: 5px 5px 0 var(--ink); }
+    .teach-tag {
+        align-self: flex-start;
+        font-family: var(--mono);
+        font-size: 8.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        padding: 2px 8px;
+        background: var(--olive);
+    }
+    .teach-card:nth-child(2) .teach-tag { background: var(--denim); }
+    .teach-card:nth-child(3) .teach-tag { background: var(--clay); }
+    .teach-card h3 { margin: 4px 0 0; font-size: 1rem; line-height: 1.25; }
+    .teach-org { margin: 0; font-size: 0.84rem; font-weight: 600; }
+    .teach-meta {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+    }
+    .teach-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .mini-panel { border: 2px solid var(--ink); border-radius: 12px; padding: 14px; background: var(--paper); }
+    .mini-panel h4 {
+        margin: 0 0 8px;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+    }
+    .mini-panel p { margin: 0; font-size: 0.85rem; line-height: 1.6; }
+
+    /* ---------- Educación ---------- */
+    .edu-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 18px; }
+    .edu-col { display: flex; flex-direction: column; gap: 12px; }
+    .edu-card {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: flex-start;
+        background: var(--white);
+        border: 2px solid var(--ink);
+        border-radius: 13px;
+        box-shadow: 3px 3px 0 var(--ink);
+        padding: 14px 16px;
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .edu-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .edu-card h3 { margin: 0 0 2px; font-size: 0.98rem; line-height: 1.25; }
+    .edu-inst { margin: 0; font-size: 0.82rem; font-weight: 600; }
+    .edu-meta {
+        margin: 4px 0 0;
+        font-family: var(--mono);
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+    }
+    .edu-proj { margin: 4px 0 0; font-size: 0.79rem; line-height: 1.45; color: #3b3f38; }
+    .grade {
+        flex: 0 0 auto;
+        width: 54px;
+        height: 54px;
+        border: 2.5px solid var(--ink);
+        border-radius: 50%;
+        background: var(--olive);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.05;
+        transform: rotate(-7deg);
+        padding: 4px;
+    }
+    .grade--soon { background: var(--ochre); font-size: 8px; letter-spacing: 0.04em; }
+    .edu-sub {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        margin: 2px 0 0;
+    }
+    .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .cert {
+        border: 1.7px solid var(--ink);
+        border-radius: 10px;
+        padding: 10px 11px;
+        background: var(--paper);
+        transition: transform 0.15s, background 0.15s;
+    }
+    .cert:hover { transform: translateY(-2px); background: var(--white); }
+    .cert .org {
+        display: block;
+        font-family: var(--mono);
+        font-size: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        margin-bottom: 2px;
+    }
+    .cert strong { font-size: 0.77rem; line-height: 1.25; display: block; }
+    .cert--wide { grid-column: 1 / -1; }
+
+    /* ---------- Portafolio ---------- */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 7px 12px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--ink);
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+        box-shadow: 2px 2px 0 var(--ink);
+    }
+    .filter:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); background: var(--olive); }
+    .filter.is-active { background: var(--ink); color: var(--olive); box-shadow: 2px 2px 0 var(--rust); }
+
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .proj-wrap { min-width: 0; }
+    .proj-wrap[hidden] { display: none !important; }
+    .proj-wrap.pop { animation: pop 0.3s ease both; }
+    @keyframes pop {
+        from { opacity: 0; transform: scale(0.97) translateY(5px); }
+        to { opacity: 1; transform: none; }
+    }
+    .proj {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--white);
+        border: 2px solid var(--ink);
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 3px 3px 0 var(--ink);
+        transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .proj:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .proj-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        border-bottom: 2px solid var(--ink);
+        font-family: var(--mono);
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 600;
+    }
+    [data-category="notebook"] .proj-head { background: var(--olive); }
+    [data-category="analysis"] .proj-head { background: var(--denim); }
+    [data-category="prototype"] .proj-head { background: var(--clay); }
+    [data-category="map"] .proj-head { background: var(--slate); }
+    .proj-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .proj-body h3 { margin: 0; font-size: 0.97rem; line-height: 1.25; }
+    .proj-body p { margin: 0; font-size: 0.81rem; line-height: 1.5; color: #3b3f38; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+        font-family: var(--mono);
+        font-size: 8.5px;
+        border: 1.5px solid var(--ink);
+        border-radius: 5px;
+        padding: 2px 6px;
+        background: var(--paper);
+    }
+    .proj-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        border-top: 2px dashed rgba(20, 24, 26, 0.28);
+        padding: 9px 13px;
+    }
+    .proj-link {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 3px 6px;
+        border-radius: 4px;
+        transition: background 0.15s;
+    }
+    .proj-link:hover { background: var(--olive); }
+    .proj-ext { font-family: var(--mono); font-size: 8.5px; color: var(--muted); }
+
+    /* ---------- Habilidades ---------- */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill-block {
+        border: 2px solid var(--ink);
+        border-radius: 13px;
+        background: var(--white);
+        padding: 15px;
+        box-shadow: 3px 3px 0 var(--ink);
+    }
+    .skill-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .ico {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 7px;
+        background: var(--olive);
+        font-size: 13px;
+        font-family: var(--mono);
+        font-weight: 600;
+    }
+    .skill-block:nth-child(2) .ico { background: var(--denim); }
+    .skill-block:nth-child(3) .ico { background: var(--clay); }
+    .skill-block:nth-child(4) .ico { background: var(--slate); }
+    .skill-block:nth-child(5) .ico { background: var(--ochre); }
+    .skill-block:nth-child(6) .ico { background: var(--paper); }
+    .skill-head h3 { margin: 0; font-size: 0.9rem; line-height: 1.2; letter-spacing: -0.01em; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        border: 1.5px solid var(--ink);
+        border-radius: 5px;
+        padding: 3px 7px;
+        background: var(--paper);
+        transition: background 0.15s, transform 0.15s;
+    }
+    .badge:hover { background: var(--olive); transform: translateY(-1px); }
+
+    /* ---------- Footer ---------- */
+    footer {
+        background: var(--ink);
+        color: var(--paper);
+        margin-top: 54px;
+        position: relative;
+        z-index: 1;
+    }
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.45fr 0.55fr;
+        gap: 34px;
+        padding: 52px 0 34px;
+    }
+    .footer-kicker {
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--olive);
+        display: block;
+        margin-bottom: 12px;
+    }
+    .footer-grid h2 {
+        margin: 0;
+        font-size: clamp(2.3rem, 5.2vw, 4.2rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        color: var(--paper);
+        font-weight: 800;
+    }
+    .footer-grid .mark {
+        background: var(--olive);
+        color: var(--ink);
+        border-color: var(--olive);
+        box-shadow: 4px 4px 0 var(--rust);
+        padding: 0 0.1em;
+    }
+    .footer-sub {
+        margin: 16px 0 0;
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: rgba(231, 226, 214, 0.65);
+    }
+    .footer-mail {
+        display: inline-block;
+        margin-top: 18px;
+        font-family: var(--mono);
+        font-size: clamp(0.85rem, 2vw, 1.25rem);
+        color: var(--paper);
+        text-decoration: none;
+        border-bottom: 2px solid var(--olive);
+        padding-bottom: 3px;
+        word-break: break-word;
+    }
+    .footer-mail:hover { color: var(--olive); }
+    .footer-contacts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 16px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: rgba(231, 226, 214, 0.75);
+    }
+    .footer-contacts a { color: inherit; text-decoration: none; }
+    .footer-contacts a:hover { color: var(--olive); }
+    .footer-social { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .footer-social a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--paper);
+        text-decoration: none;
+        border: 2px solid rgba(231, 226, 214, 0.5);
+        border-radius: 8px;
+        padding: 8px 12px;
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .footer-social a:hover { background: var(--olive); color: var(--ink); border-color: var(--olive); }
+    .footer-box {
+        border: 2px solid rgba(231, 226, 214, 0.35);
+        border-radius: 12px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .f-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 8.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: rgba(231, 226, 214, 0.55);
+        margin-bottom: 4px;
+    }
+    .footer-box p { margin: 0 0 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.6; }
+    .footer-box p:last-child { margin-bottom: 0; }
+    .footer-note {
+        margin-top: 14px;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        line-height: 1.7;
+        color: rgba(231, 226, 214, 0.55);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+    .footer-bottom {
+        border-top: 1.5px solid rgba(231, 226, 214, 0.2);
+        padding: 14px 0 22px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(231, 226, 214, 0.55);
+    }
+    .footer-bottom a { color: var(--olive); text-decoration: none; }
+    .footer-bottom a:hover { text-decoration: underline; }
+
+    /* ---------- Fixed bits ---------- */
+    .to-top {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        background: var(--olive);
+        border: 2.5px solid var(--ink);
+        border-radius: 10px;
+        box-shadow: 4px 4px 0 var(--ink);
+        font-family: var(--mono);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: none;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity 0.2s, transform 0.2s, background 0.15s, color 0.15s;
+        z-index: 80;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+    .to-top:hover { background: var(--ink); color: var(--olive); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1020px) {
+        .nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--paper);
+            border-bottom: 2.5px solid var(--ink);
+            padding: 10px 22px 16px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 2px;
+            box-shadow: 0 8px 0 rgba(20, 24, 26, 0.07);
+        }
+        .nav.open { display: flex; }
+        .nav a { padding: 11px 8px; border-bottom: 1.5px dashed rgba(20, 24, 26, 0.2); border-radius: 0; }
+        .nav a:last-child { border-bottom: 0; }
+        .burger { display: block; }
+
+        .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+        .ficha { max-width: 480px; margin-inline: auto; transform: none; }
+        .ficha:hover { transform: none; }
+        .side-note { max-width: 480px; margin-inline: auto; transform: none; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .teach-grid { grid-template-columns: 1fr 1fr; }
+        .proj-grid { grid-template-columns: 1fr 1fr; }
+        .skills-grid { grid-template-columns: 1fr 1fr; }
+        .edu-grid { grid-template-columns: 1fr; }
+        .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 720px) {
+        .hero { padding-top: 34px; }
+        .exp-grid { grid-template-columns: 1fr; }
+        .teach-grid { grid-template-columns: 1fr; }
+        .teach-card:nth-child(2), .teach-card:nth-child(3) { transform: none; }
+        .teach-extra { grid-template-columns: 1fr; }
+        .proj-grid { grid-template-columns: 1fr; }
+        .skills-grid { grid-template-columns: 1fr; }
+        .block-head { padding: 14px; gap: 10px; }
+        .block-num { font-size: 1.7rem; }
+        .block-meta > span:first-child { display: none; }
+        .panel-pad { padding: 14px; }
+        .ficha { max-width: 100%; }
+        .footer-grid { padding-top: 40px; }
+        .contact-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .summary { padding: 16px; }
+        .barcode { height: 34px; }
+        .cert-grid { grid-template-columns: 1fr; }
+        .cert--wide { grid-column: auto; }
+    }
+
+    @media (max-width: 480px) {
+        h1 { font-size: clamp(2.15rem, 10.9vw, 2.9rem); }
+    }
+
+    @media (max-width: 420px) {
+        .brand-name { display: none; }
+        .stats { gap: 10px; }
+        .stat { padding: 11px 12px; }
+        .stat strong { font-size: 1.6rem; }
+        .stat span { font-size: 8px; }
+        .grade { width: 48px; height: 48px; font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+        }
+        .ticker-track { animation: none; }
+    }
+
+    @media print {
+        .ticker, .topbar, .to-top, .sticker { display: none !important; }
+        body { background: #fff; }
+        body::before { display: none; }
+        .block { box-shadow: none; break-inside: avoid; }
+        .panel { grid-template-rows: 1fr !important; visibility: visible !important; }
+        .panel-inner { overflow: visible; }
+        .proj-wrap[hidden] { display: block !important; }
+        footer { background: #fff; color: #000; }
+        .footer-mail, .footer-grid h2, .footer-grid .mark { color: #000; }
+    }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#inicio">Saltar al contenido</a>
+
+<!-- Ticker -->
+<div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+        <div class="ticker-set">
+            <span>Gestión Predial</span><i>✦</i><span>Desarrollo</span><i>✦</i><span>Análisis de datos</span><i>✦</i><span>SIG</span><i>✦</i><span>Docencia</span><i>✦</i><span>Gestión Predial</span><i>✦</i><span>Desarrollo</span><i>✦</i><span>Análisis de datos</span><i>✦</i><span>SIG</span><i>✦</i><span>Docencia</span><i>✦
+        </div>
+        <div class="ticker-set">
+            <span>Gestión Predial</span><i>✦</i><span>Desarrollo</span><i>✦</i><span>Análisis de datos</span><i>✦</i><span>SIG</span><i>✦</i><span>Docencia</span><i>✦</i><span>Gestión Predial</span><i>✦</i><span>Desarrollo</span><i>✦</i><span>Análisis de datos</span><i>✦</i><span>SIG</span><i>✦</i><span>Docencia</span><i>✦
+        </div>
+    </div>
+</div>
+
+<!-- Topbar -->
+<header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+        <a class="brand" href="#inicio">
+            <span class="brand-mark" aria-hidden="true">ER</span>
+            <span class="brand-name">Esteban<b>.Rodriguez</b></span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Navegación principal">
+            <a href="#inicio"><span class="n">00</span>Inicio</a>
+            <a href="#experiencia" data-open="experiencia"><span class="n">01</span>Experiencia</a>
+            <a href="#docencia" data-open="docencia"><span class="n">02</span>Docencia</a>
+            <a href="#educacion" data-open="educacion"><span class="n">03</span>Educación</a>
+            <a href="#portafolio" data-open="portafolio"><span class="n">04</span>Portafolio</a>
+            <a href="#habilidades" data-open="habilidades"><span class="n">05</span>Habilidades</a>
+        </nav>
+        <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="wrap hero-grid">
+            <div class="hero-main">
+                <p class="status">
+                    <span class="pulse" aria-hidden="true"></span>
+                    Impulsando soluciones tecnológicas con mentalidad de crecimiento y mejora continua
+                </p>
+
+                <h1>Jaime Esteban<br><span class="mark">Rodríguez</span> Niño</h1>
+
+                <p class="role">Ingeniero Catastral y Geodesta <span aria-hidden="true">·</span> <span class="role-alt">Data &amp; Desarrollo</span></p>
+
+                <div class="chips">
+                    <span class="chip">Especialista en Geomática</span>
+                    <span class="chip">Especialista en Ambiente y Desarrollo Local</span>
+                    <span class="chip">Est. Máster en IA</span>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="btn btn-ink" href="https://www.linkedin.com/in/erodriguezicg/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+                    <a class="btn" href="https://github.com/estebanrn5" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-olive" href="#experiencia" data-open="experiencia">Ver experiencia <span aria-hidden="true">↓</span></a>
+                </div>
+
+                <div class="contact-row">
+                    <a href="mailto:erodriguez.icg@gmail.com"><span class="c-label">mail</span>erodriguez.icg@gmail.com</a>
+                    <a href="tel:+573193214298"><span class="c-label">tel</span>+57 319 321 4298</a>
+                    <span><span class="c-label">base</span>Bogotá, Colombia</span>
+                </div>
+
+                <div class="summary">
+                    <span class="summary-label">// perfil</span>
+                    <p>
+						Convierto información, bases de datos y flujos operativos en código, <strong>automatizaciones</strong> 
+						y tableros de análisis útiles para la <mark>toma de decisiones en proyectos</mark>. Mi enfoque une la gestión predial, 
+						los Sistemas de Información Geográfica (SIG), el análisis de datos, <strong> la tecnología</strong> y el desarrollo con un sentido práctico, eficiente y orientado a resultados.
+                    </p>
+					<p>
+						He trabajado en análisis de información geográfica, gestión predial e inmobiliaria, actualización catastral y coordinación técnica en <strong>proyectos del sector Oil & Gas e infraestructura</strong> . 
+						Paralelamente, he integrado el desarrollo, la automatización y la administración de bases de datos en los flujos de trabajo, y he compartido mi experiencia como docente universitario 
+						e instructor en áreas de SIG y programación.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ficha -->
+            <div class="hero-side">
+            <aside class="ficha" aria-label="Ficha predial y registro de datos">
+                <span class="sticker" aria-hidden="true">GEO</span>
+                <div class="ficha-head">
+                    <span>Ficha predial</span>
+                    <span>No. 001 / 2026</span>
+                </div>
+                <div class="ficha-map">
+                    <svg viewBox="0 0 320 210" role="img" aria-label="Mapa decorativo de un predio">
+                        <defs>
+                            <pattern id="fgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#14181a" stroke-opacity="0.14" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="320" height="210" fill="#e7e2d6"/>
+                        <rect width="320" height="210" fill="url(#fgrid)"/>
+                        <polygon points="38,166 22,96 78,46 158,34 232,62 286,118 262,178 150,190 74,184"
+                                 fill="#a9b742" stroke="#14181a" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polygon points="62,158 48,102 92,64 154,54 216,76 262,120 244,164 152,174 88,170"
+                                 fill="none" stroke="#14181a" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.45"/>
+                        <circle cx="78" cy="46" r="4" fill="#faf7f0" stroke="#14181a" stroke-width="2"/>
+                        <circle cx="286" cy="118" r="4" fill="#faf7f0" stroke="#14181a" stroke-width="2"/>
+                        <circle cx="150" cy="190" r="4" fill="#faf7f0" stroke="#14181a" stroke-width="2"/>
+                        <text x="96" y="112" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#14181a" letter-spacing="1">PREDIO 001</text>
+                        <text x="96" y="128" font-family="IBM Plex Mono, monospace" font-size="9" fill="#14181a" opacity="0.7" letter-spacing="1">ÁREA 3.2 ha</text>
+                        <g transform="translate(278,32)">
+                            <circle r="15" fill="#faf7f0" stroke="#14181a" stroke-width="2"/>
+                            <path d="M0 -11 L4.5 4 L0 1 L-4.5 4 Z" fill="#d0603a" stroke="#14181a" stroke-width="1.4"/>
+                            <text y="-20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#14181a">N</text>
+                        </g>
+                        <g stroke="#14181a" stroke-width="2">
+                            <line x1="20" y1="197" x2="86" y2="197"/>
+                            <line x1="20" y1="192" x2="20" y2="202"/>
+                            <line x1="86" y1="192" x2="86" y2="202"/>
+                        </g>
+                        <text x="20" y="189" font-family="IBM Plex Mono, monospace" font-size="8" fill="#14181a" opacity="0.7">50 m</text>
+                    </svg>
+                </div>
+                <dl class="ficha-rows">
+                    <div><dt>Rol</dt><dd>Ing. Catastral &amp; Geodesta</dd></div>
+                    <div><dt>Zona</dt><dd>Bogotá D.C. · Colombia</dd></div>
+                    <div><dt>Enfoque</dt><dd>Catastro · SIG · Datos</dd></div>
+                    <div><dt>Estado</dt><dd class="ok">● Activo</dd></div>
+                </dl>
+                <p class="console-caption">// mismo predio, otra vista</p>
+                <div class="ficha-console">
+                    <div class="console-bar">
+                        <span class="dot" aria-hidden="true"></span>
+                        <span>consulta.ipynb</span>
+                        <div class="console-tabs" role="group" aria-label="Vista de los datos">
+                            <button class="ctab is-active" type="button" data-view="df" aria-pressed="true">df</button>
+                            <button class="ctab" type="button" data-view="json" aria-pressed="false">json</button>
+                            <button class="ctab" type="button" data-view="stats" aria-pressed="false">stats</button>
+                        </div>
+                    </div>
+                    <div class="console-body">
+                        <pre class="console-view is-active" data-view="df"><span class="p">&gt;&gt;&gt;</span> gdf.loc["001"]
+<span class="h">   id  area_ha   crs  vert  estado</span>
+<span class="r">0 001      3.2  9377     9  activo</span>
+<span class="p">&gt;&gt;&gt;</span> <span class="cursor" aria-hidden="true"></span></pre>
+                        <pre class="console-view" data-view="json"><span class="p">&gt;&gt;&gt;</span> gdf.loc["001"].to_json()
+<span class="r">{"id":"001","area_ha":3.2,</span>
+<span class="r"> "crs":"EPSG:9377","vert":9,</span>
+<span class="r"> "estado":"activo"}</span></pre>
+                        <pre class="console-view" data-view="stats"><span class="p">&gt;&gt;&gt;</span> gdf["area_ha"].describe()
+<span class="h">count    1.00</span>
+<span class="r">mean     3.20</span>
+<span class="h">min      3.20</span>
+<span class="r">max      3.20</span></pre>
+                    </div>
+                    <div class="console-foot">
+                        <span data-foot-text>1 row × 5 columns · 34 ms</span>
+                        <span class="foot-py">py 3.12</span>
+                        <span class="sr-only" role="status" data-status>Vista: dataframe</span>
+                    </div>
+                </div>
+                <div class="barcode" aria-hidden="true"></div>
+                <p class="ficha-code">4°35'56"N · 74°04'51"W</p>
+            </aside>
+
+            <div class="side-note">
+                <span class="side-label">// stack de trabajo</span>
+                <div class="side-badges">
+                    <span>Python</span>
+                    <span>PostGIS</span>
+                    <span>Power BI</span>
+                    <span>QGIS</span>
+                    <span>SQL</span>
+                    <span>GeoPandas</span>
+                </div>
+                <p>Datos → mapas → decisiones.</p>
+            </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="wrap stats">
+            <div class="stat stat--olive"><strong>10+</strong><span>años de experiencia</span></div>
+			<div class="stat stat--clay"><strong>03</strong><span>títulos de posgrado (dos finalizados, uno en curso)</span></div>
+            <div class="stat"><strong>Docencia</strong><span>Posgrado, cursos especializados</span></div>
+            <div class="stat stat--denim"><strong>Integral</strong><span>Gestión predial, SIG, Datos y Desarrollo</span></div>
+        </div>
+
+        <!-- Índice -->
+        <nav class="wrap index-strip" aria-label="Índice de secciones">
+            <span class="index-label">Índice</span>
+            <a href="#experiencia" data-open="experiencia">01 · Experiencia</a>
+            <a href="#docencia" data-open="docencia">02 · Docencia</a>
+            <a href="#educacion" data-open="educacion">03 · Educación</a>
+            <a href="#portafolio" data-open="portafolio">04 · Portafolio</a>
+            <a href="#habilidades" data-open="habilidades">05 · Habilidades</a>
+        </nav>
+    </section>
+
+    <div class="wrap sections">
+        <!-- Experiencia -->
+        <section class="block block--olive" id="experiencia">
+            <h2 class="block-head-wrap">
+                <button class="block-head" type="button" data-toggle aria-expanded="false" aria-controls="panel-experiencia">
+                    <span class="block-num">01</span>
+                    <span class="block-title">
+                        <span class="kicker">Trayectoria</span>
+                        <span class="block-h">Experiencia Profesional</span>
+                    </span>
+                    <span class="block-meta">
+                        <span>Múltiples roles estratégicos</span>
+                        <span class="plus" aria-hidden="true">+</span>
+                    </span>
+                </button>
+            </h2>
+            <div class="panel" id="panel-experiencia">
+                <div class="panel-inner">
+                    <div class="panel-pad">
+                        <div class="exp-grid">
+                            <article class="exp-card is-current">
+                                <div class="exp-top"><span class="exp-tag">Actual</span><span class="exp-id">2026</span></div>
+                                <h3>Experto en Desarrollo / TI &amp; Data</h3>
+                                <p class="company">Konfirma SAS · Depto. Tierras ECP</p>
+                                <p class="period">Enero 2026 — Actualidad</p>
+                                <p class="desc">Administración de bases de datos, análisis de datos con tableros, optimización con Python, pruebas funcionales y estrategias tecnológicas.</p>
+                            </article>
+
+                            <article class="exp-card">
+                                <div class="exp-top"><span class="exp-tag">TI &amp; Data</span><span class="exp-id">2025</span></div>
+                                <h3>Experto en Desarrollo / TI &amp; Data</h3>
+                                <p class="company">Arce Rojas Consultores</p>
+                                <p class="period"><strong>Enero 2025 — Diciembre 2025</strong></p>
+                                <p class="desc">Administración de bases de datos, análisis de datos con tableros, optimización con Python, pruebas funcionales y estrategias tecnológicas.</p>
+                            </article>
+
+                            <article class="exp-card">
+                                <div class="exp-top"><span class="exp-tag">TI &amp; Data</span><span class="exp-id">2025</span></div>
+                                <h3>Experto en Desarrollo / TI &amp; Data</h3>
+                                <p class="company">Konfirma SAS</p>
+                                <p class="period">Febrero 2024 — Enero 2025</p>
+                                <p class="desc">Administración de bases de datos, análisis de datos con tableros, optimización con Python, pruebas funcionales y estrategias tecnológicas.</p>
+                            </article>
+
+                            <article class="exp-card">
+                                <div class="exp-top"><span class="exp-tag">SIG</span><span class="exp-id">2023</span></div>
+                                <h3>Experto en Diseño SIG</h3>
+                                <p class="company">INGICAT S.A.S. · Plan Mejora Catastro ECP</p>
+                                <p class="period">Febrero 2023 — Diciembre 2023</p>
+                                <p class="desc">Dirección de equipo, planes de trabajo, flujos técnicos, análisis de información geográfica y modelos de automatización.</p>
+                            </article>
+
+                            <article class="exp-card">
+                                <div class="exp-top"><span class="exp-tag">SIG</span><span class="exp-id">2022</span></div>
+                                <h3>Especialista SIG — Derechos Claros ECP</h3>
+                                <p class="company">Arce Rojas Consultores</p>
+                                <p class="period">Septiembre 2022 — Diciembre 2022</p>
+                                <p class="desc">Dirección de equipo, planes de trabajo, flujos técnicos, análisis de información geográfica y modelos de automatización.</p>
+                            </article>
+
+                            <article class="exp-card">
+                                <div class="exp-top"><span class="exp-tag">SIG</span><span class="exp-id">2023</span></div>
+                                <h3>Profesional SIG — Mant. Mayores Barrancabermeja ECP</h3>
+                                <p class="company">Arce Rojas Consultores</p>
+                                <p class="period">Enero 2023 — Febrero 2023 · Julio 2022 — Agosto 2022</p>
+                                <p class="desc">Análisis espacial, bases de datos espaciales, diagnósticos catastrales, productos SIG y reportes gráficos.</p>
+                            </article>
+
+                            <article class="exp-card">
+                                <div class="exp-top"><span class="exp-tag">Coordinación</span><span class="exp-id">2022</span></div>
+                                <h3>Coordinador Técnico — Saneamiento Derechos Inmobiliarios</h3>
+                                <p class="company">Arce Rojas · Campo Nare / Puerto Boyacá</p>
+                                <p class="period">Julio 2021 — Agosto 2022</p>
+                                <p class="desc">Manejo de personal, diagnósticos inmobiliarios, saneamiento jurídico-técnico y scripts Python.</p>
+                            </article>
+
+                            <article class="exp-card">
+                                <div class="exp-top"><span class="exp-tag">Campo</span><span class="exp-id">2021</span></div>
+                                <h3>Supervisor de Tierras — Diagnósticos Jurídicos</h3>
+                                <p class="company">Arce Rojas · Campo Nare / Puerto Boyacá</p>
+                                <p class="period">Enero 2021 — Junio 2021</p>
+                                <p class="desc">Diagnósticos inmobiliarios, visitas de campo, administración de bases de datos geográficas y scripts Python.</p>
+                            </article>
+                        </div>
+
+                        <button class="history-toggle" type="button" data-history aria-expanded="false" aria-controls="panel-hist">
+                            <span class="h-left"><span class="h-ic" aria-hidden="true">+</span> Ver historial profesional anterior (2014–2020)</span>
+                            <span>07 cargos</span>
+                        </button>
+
+                        <div class="panel" id="panel-hist">
+                            <div class="panel-inner">
+                                <div class="exp-grid hist-pad">
+                                    <article class="exp-card">
+                                        <div class="exp-top"><span class="exp-tag">SIG</span><span class="exp-id">2020</span></div>
+                                        <h3>Editor Geográfico</h3>
+                                        <p class="company">City Land Analytics S.A.S.</p>
+                                        <p class="period">Agosto 2020 — Diciembre 2020</p>
+                                        <p class="desc">Edición y depuración de información vectorial (catastral), pre-calificación predial y procesamiento de información geográfica.</p>
+                                    </article>
+
+                                    <article class="exp-card">
+                                        <div class="exp-top"><span class="exp-tag">Gestión</span><span class="exp-id">2020</span></div>
+                                        <h3>Profesional Gestión Inmobiliaria</h3>
+                                        <p class="company">Gestión Inmobiliaria ECP 2016</p>
+                                        <p class="period">Septiembre 2019 — Julio 2020</p>
+                                        <p class="desc">Análisis jurídico-catastral, sísmica, formalización de terceros y desarrollo de acciones jurídico-catastrales.</p>
+                                    </article>
+
+                                    <article class="exp-card">
+                                        <div class="exp-top"><span class="exp-tag">SIG</span><span class="exp-id">2019</span></div>
+                                        <h3>Profesional SIG — Saneamiento Casanare</h3>
+                                        <p class="company">Unión Temporal Gestión Inmobiliaria ECP 2016</p>
+                                        <p class="period">Abril 2018 — Septiembre 2019</p>
+                                        <p class="desc">Análisis espacial (ECOGEOS), saneamiento jurídico-catastral en Casanare y elaboración de productos SIG.</p>
+                                    </article>
+
+                                    <article class="exp-card">
+                                        <div class="exp-top"><span class="exp-tag">SIG</span><span class="exp-id">2018</span></div>
+                                        <h3>Profesional SIG — Diagnósticos Gasoducto Opón</h3>
+                                        <p class="company">Garrido &amp; Lopez Proyectos</p>
+                                        <p class="period">Octubre 2017 — Febrero 2018</p>
+                                        <p class="desc">Análisis espacial, desarrollo de diagnósticos catastrales y elaboración de productos SIG.</p>
+                                    </article>
+
+                                    <article class="exp-card">
+                                        <div class="exp-top"><span class="exp-tag">Gestión</span><span class="exp-id">2017</span></div>
+                                        <h3>Profesional Gestión Inmobiliaria — Sísmica 2D/3D</h3>
+                                        <p class="company">Saexploration</p>
+                                        <p class="period">Mayo 2016 — Agosto 2017</p>
+                                        <p class="desc">Análisis cartográfico y catastral, contratos de servidumbre transitoria e informes diarios con mapas y estadísticas.</p>
+                                    </article>
+
+                                    <article class="exp-card">
+                                        <div class="exp-top"><span class="exp-tag">SIG</span><span class="exp-id">2015</span></div>
+                                        <h3>Auxiliar SIG — Estudios de Amenaza</h3>
+                                        <p class="company">Geocing S.A.S.</p>
+                                        <p class="period">Mayo 2015 — Diciembre 2015</p>
+                                        <p class="desc">Análisis de imágenes satelitales, optimización con programación y creación de metadatos.</p>
+                                    </article>
+
+                                    <article class="exp-card">
+                                        <div class="exp-top"><span class="exp-tag">Avalúos</span><span class="exp-id">2014</span></div>
+                                        <h3>Avalúador</h3>
+                                        <p class="company">Avasin Ltda.</p>
+                                        <p class="period">Mayo 2014 — Agosto 2014</p>
+                                        <p class="desc">Visitas técnicas a inmuebles, estudio de títulos e informes de avalúos.</p>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Docencia -->
+        <section class="block block--denim" id="docencia">
+            <h2 class="block-head-wrap">
+                <button class="block-head" type="button" data-toggle aria-expanded="false" aria-controls="panel-docencia">
+                    <span class="block-num">02</span>
+                    <span class="block-title">
+                        <span class="kicker">Aula &amp; territorio</span>
+                        <span class="block-h">Docencia</span>
+                    </span>
+                    <span class="block-meta">
+                        <span>Posgrados, cursos especializados y ponencias</span>
+                        <span class="plus" aria-hidden="true">+</span>
+                    </span>
+                </button>
+            </h2>
+            <div class="panel" id="panel-docencia">
+                <div class="panel-inner">
+                    <div class="panel-pad">
+                        <div class="teach-grid">
+                            <article class="teach-card">
+                                <span class="teach-tag">Docente</span>
+                                <h3>Docente — Fotogrametría Digital</h3>
+                                <p class="teach-org">Fundación Universitaria de Popayán</p>
+                                <p class="teach-meta">Junio 2026 — Julio 2026 · Esp. en SIG</p>
+                            </article>
+                            <article class="teach-card">
+                                <span class="teach-tag">Instructor</span>
+                                <h3>Instructor — Python Aplicado a los SIG</h3>
+                                <p class="teach-org">INGICAT S.A.S.</p>
+                                <p class="teach-meta">Noviembre 2023 — Diciembre 2023</p>
+                            </article>
+                            <article class="teach-card">
+                                <span class="teach-tag">Ponente</span>
+                                <h3>Ponente — Análisis de Datos Espaciales</h3>
+                                <p class="teach-org">Fundación Universitaria Compensar</p>
+                                <p class="teach-meta">Diciembre 2023 · Semana de Innovación</p>
+                            </article>
+                        </div>
+
+                        <div class="teach-extra">
+                            <div class="mini-panel">
+                                <h4>Temas de enseñanza</h4>
+                                <div class="badges">
+                                    <span class="badge">Fotogrametría Digital</span>
+                                    <span class="badge">Python para SIG</span>
+                                    <span class="badge">Análisis Espacial SQL</span>
+                                    <span class="badge">Sistemas de Información Geográfica</span>
+                                </div>
+                            </div>
+                            <div class="mini-panel">
+                                <h4>Ponencias</h4>
+                                <p><strong>“Análisis de Datos Espaciales: SQL y los SIG”</strong> — presentada en la Semana de Innovación de la Fundación Universitaria Compensar (diciembre 2023).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educación -->
+        <section class="block block--clay" id="educacion">
+            <h2 class="block-head-wrap">
+                <button class="block-head" type="button" data-toggle aria-expanded="false" aria-controls="panel-educacion">
+                    <span class="block-num">03</span>
+                    <span class="block-title">
+                        <span class="kicker">Formación</span>
+                        <span class="block-h">Educación y Certificaciones</span>
+                    </span>
+                    <span class="block-meta">
+                        <span>4 títulos formales · Diferentes certificaciones y cursos</span>
+                        <span class="plus" aria-hidden="true">+</span>
+                    </span>
+                </button>
+            </h2>
+            <div class="panel" id="panel-educacion">
+                <div class="panel-inner">
+                    <div class="panel-pad">
+                        <div class="edu-grid">
+                            <div class="edu-col">
+                                <article class="edu-card">
+                                    <div>
+                                        <h3>Máster en Innovación y Transformación Empresarial con IA</h3>
+                                        <p class="edu-inst">Universidad Internacional de la Rioja (UNIR)</p>                                    
+                                    </div>
+                                    <span class="grade grade--soon">EN<br>CURSO</span>
+                                </article>
+
+                                <article class="edu-card">
+                                    <div>
+                                        <h3>Especialista en Geomática</h3>
+                                        <p class="edu-inst">Universidad Militar Nueva Granada</p>
+                                        <p class="edu-proj">Proyecto grado: Desarrollo Geoportal Web con herramientas libres — Puerto Boyacá.</p>
+                                    </div>
+                                    <span class="grade">2023</span>
+                                </article>
+
+                                <article class="edu-card">
+                                    <div>
+                                        <h3>Especialista en Ambiente y Desarrollo Local</h3>
+                                        <p class="edu-inst">Universidad Distrital Francisco José de Caldas</p>
+                                        <p class="edu-proj">Proyecto grado: Análisis desarrollo sostenible frente al impacto de Transmilenio.</p>
+                                    </div>
+                                    <span class="grade" style="background: var(--denim);">2019</span>
+                                </article>
+
+                                <article class="edu-card">
+                                    <div>
+                                        <h3>Ingeniero Catastral y Geodesta</h3>
+                                        <p class="edu-inst">Universidad Distrital Francisco José de Caldas</p>
+                                        <p class="edu-proj">Proyecto grado: Clasificación de imágenes satelitales por texturas. Monitor académico de fotogrametría.</p>
+                                    </div>
+                                    <span class="grade">2015</span>
+                                </article>
+                            </div>
+
+                            <div class="edu-col">
+                                <p class="edu-sub">Certificaciones y cursos</p>
+                                <div class="cert-grid">
+                                    <div class="cert">
+                                        <span class="org">Platzi</span>
+                                        <strong>Ciencia de Datos</strong>
+                                    </div>
+                                    <div class="cert">
+                                        <span class="org">MinTIC &amp; Correlation One</span>
+                                        <strong>Data Science</strong>
+                                    </div>
+                                    <div class="cert">
+                                        <span class="org">IGAC — CIAF</span>
+                                        <strong>Reconocedor Predial</strong>
+                                    </div>
+                                    <div class="cert">
+                                        <span class="org">CORUNAC / Colnodo</span>
+                                        <strong>Diplomado en SIG</strong>
+                                    </div>
+                                    <div class="cert cert--wide">
+                                        <span class="org">SENA Virtual y otros</span>
+                                        <strong>Java · AutoCAD 2D · Excel · Access · Seguridad y Salud Ocupacional</strong>
+                                    </div>
+                                </div>
+                                <div class="mini-panel" style="margin-top: 3px;">
+                                    <h4>En una línea</h4>
+                                    <p>Curiosidad constante y aprendizaje continuo, combinando la formación permanente con la aplicación práctica en cada proyecto</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portafolio -->
+        <section class="block block--slate" id="portafolio">
+            <h2 class="block-head-wrap">
+                <button class="block-head" type="button" data-toggle aria-expanded="false" aria-controls="panel-portafolio">
+                    <span class="block-num">04</span>
+                    <span class="block-title">
+                        <span class="kicker">Cosas que he construido</span>
+                        <span class="block-h">Portafolio</span>
+                    </span>
+                    <span class="block-meta">
+                        <span>proyectos</span>
+                        <span class="plus" aria-hidden="true">+</span>
+                    </span>
+                </button>
+            </h2>
+            <div class="panel" id="panel-portafolio">
+                <div class="panel-inner">
+                    <div class="panel-pad">
+                        <div class="filters" role="group" aria-label="Filtrar proyectos por categoría">
+                            <button class="filter is-active" type="button" data-filter="all">Todos</button>
+                            <button class="filter" type="button" data-filter="notebook">Notebooks</button>
+                            <button class="filter" type="button" data-filter="analysis">Análisis</button>
+                            <button class="filter" type="button" data-filter="prototype">Prototipos</button>
+                            <button class="filter" type="button" data-filter="map">Mapas</button>
+                        </div>
+
+                        <div class="proj-grid">
+                            <div class="proj-wrap" data-category="notebook">
+                                <article class="proj">
+                                    <div class="proj-head"><span>Notebook</span><span>01</span></div>
+                                    <div class="proj-body">
+                                        <h3>Análisis Espacial con GeoPandas</h3>
+                                        <p>Notebook de Jupyter para análisis de datos espaciales con GeoPandas, Shapely y Matplotlib.</p>
+                                        <div class="tags"><span class="tag">Python</span><span class="tag">GeoPandas</span><span class="tag">Jupyter</span></div>
+                                    </div>
+                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver notebook ↗</a><span class="proj-ext">.ipynb</span></div>
+                                </article>
+                            </div>
+
+                            <div class="proj-wrap" data-category="analysis">
+                                <article class="proj">
+                                    <div class="proj-head"><span>Análisis</span><span>02</span></div>
+                                    <div class="proj-body">
+                                        <h3>Dashboard Power BI — Catastro</h3>
+                                        <p>Tablero de control interactivo para visualización de datos catastrales y estadísticas de predios.</p>
+                                        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SQL</span></div>
+                                    </div>
+                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver dashboard ↗</a><span class="proj-ext">.pbix</span></div>
+                                </article>
+                            </div>
+
+                            <div class="proj-wrap" data-category="prototype">
+                                <article class="proj">
+                                    <div class="proj-head"><span>Prototipo</span><span>03</span></div>
+                                    <div class="proj-body">
+                                        <h3>Geoportal Web — Puerto Boyacá</h3>
+                                        <p>Prototipo de geoportal para visualización de información catastral con herramientas libres.</p>
+                                        <div class="tags"><span class="tag">OpenLayers</span><span class="tag">GeoServer</span><span class="tag">PostGIS</span></div>
+                                    </div>
+                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver prototipo ↗</a><span class="proj-ext">web</span></div>
+                                </article>
+                            </div>
+
+                            <div class="proj-wrap" data-category="map">
+                                <article class="proj">
+                                    <div class="proj-head"><span>Mapa</span><span>04</span></div>
+                                    <div class="proj-body">
+                                        <h3>Mapa de Amenazas — Barrancabermeja</h3>
+                                        <p>Mapa temático de amenazas, riesgos y vulnerabilidad con análisis multicriterio.</p>
+                                        <div class="tags"><span class="tag">QGIS</span><span class="tag">Multicriterio</span><span class="tag">Cartografía</span></div>
+                                    </div>
+                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver mapa ↗</a><span class="proj-ext">.qgz</span></div>
+                                </article>
+                            </div>
+
+                            <div class="proj-wrap" data-category="notebook">
+                                <article class="proj">
+                                    <div class="proj-head"><span>Notebook</span><span>05</span></div>
+                                    <div class="proj-body">
+                                        <h3>Automatización de Procesos Catastrales</h3>
+                                        <p>Scripts y notebooks para automatizar procesos de actualización catastral.</p>
+                                        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Automatización</span></div>
+                                    </div>
+                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver notebook ↗</a><span class="proj-ext">.ipynb</span></div>
+                                </article>
+                            </div>
+
+                            <div class="proj-wrap" data-category="analysis">
+                                <article class="proj">
+                                    <div class="proj-head"><span>Análisis</span><span>06</span></div>
+                                    <div class="proj-body">
+                                        <h3>Consultas Espaciales en PostGIS</h3>
+                                        <p>Colección de consultas SQL espaciales para análisis de datos catastrales.</p>
+                                        <div class="tags"><span class="tag">PostGIS</span><span class="tag">SQL</span><span class="tag">Spatial</span></div>
+                                    </div>
+                                    <div class="proj-foot"><a class="proj-link" href="#" data-soon>Ver consultas ↗</a><span class="proj-ext">.sql</span></div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habilidades -->
+        <section class="block block--ochre" id="habilidades">
+            <h2 class="block-head-wrap">
+                <button class="block-head" type="button" data-toggle aria-expanded="false" aria-controls="panel-habilidades">
+                    <span class="block-num">05</span>
+                    <span class="block-title">
+                        <span class="kicker">Caja de herramientas</span>
+                        <span class="block-h">Habilidades</span>
+                    </span>
+                    <span class="block-meta">
+                        <span>habilidades duras y blandas</span>
+                        <span class="plus" aria-hidden="true">+</span>
+                    </span>
+                </button>
+            </h2>
+            <div class="panel" id="panel-habilidades">
+                <div class="panel-inner">
+                    <div class="panel-pad">
+                        <div class="skills-grid">
+                            <div class="skill-block">
+                                <div class="skill-head"><span class="ico" aria-hidden="true">&lt;/&gt;</span><h3>Desarrollo y Programación</h3></div>
+                                <div class="badges">
+                                    <span class="badge">Python</span>
+                                    <span class="badge">SQL</span>
+                                    <span class="badge">Power BI</span>
+                                    <span class="badge">Power Apps</span>
+									<span class="badge">Power Automate</span>
+                                    <span class="badge">Automatización</span>
+                                </div>
+                            </div>
+                            <div class="skill-block">
+                                <div class="skill-head"><span class="ico" aria-hidden="true">▦</span><h3>Catastro e Inmobiliario</h3></div>
+                                <div class="badges">
+                                    <span class="badge">Derechos Inmobiliarios</span>
+                                    <span class="badge">Saneamiento Catastral</span>
+                                    <span class="badge">Gestión Predial</span>
+                                    <span class="badge">Diagnósticos Jurídicos</span>
+                                    <span class="badge">Avalúos</span>
+                                </div>
+                            </div>
+                            <div class="skill-block">
+                                <div class="skill-head"><span class="ico" aria-hidden="true">◎</span><h3>Geomática y SIG</h3></div>
+                                <div class="badges">
+                                    <span class="badge">Fotogrametría Digital</span>
+                                    <span class="badge">Geoportales Web</span>
+                                    <span class="badge">Análisis Espacial</span>
+                                    <span class="badge">Metadatos</span>
+                                </div>
+                            </div>
+                            <div class="skill-block">
+                                <div class="skill-head"><span class="ico" aria-hidden="true">▤</span><h3>Gestión de Datos</h3></div>
+                                <div class="badges">
+                                    <span class="badge">Bases de Datos Espaciales</span>
+                                    <span class="badge">Administración de BD</span>
+                                    <span class="badge">Análisis de Datos</span>
+                                    <span class="badge">Tableros de Control</span>
+                                </div>
+                            </div>
+                            <div class="skill-block">
+                                <div class="skill-head"><span class="ico" aria-hidden="true">✎</span><h3>Docencia</h3></div>
+                                <div class="badges">
+                                    <span class="badge">Docencia Universitaria</span>
+                                    <span class="badge">Capacitación Técnica</span>
+                                    <span class="badge">Ponencias</span>
+                                </div>
+                            </div>
+                            <div class="skill-block">
+                                <div class="skill-head"><span class="ico" aria-hidden="true">☺</span><h3>Habilidades Blandas</h3></div>
+                                <div class="badges">
+                                    <span class="badge">Liderazgo</span>
+                                    <span class="badge">Trabajo en Equipo</span>
+                                    <span class="badge">Comunicación Asertiva</span>
+                                    <span class="badge">Resolución de Problemas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer id="contacto">
+    <div class="wrap footer-grid">
+        <div>
+            <span class="footer-kicker">// contacto</span>
+            <h2>¿Construimos<br><span class="mark">algo</span>?</h2>
+            <p class="footer-sub">Ingeniería · Datos · Código · Docencia</p>
+            <a class="footer-mail" href="mailto:erodriguez.icg@gmail.com">erodriguez.icg@gmail.com</a>
+            <div class="footer-contacts">
+                <a href="tel:+573193214298">+57 319 321 4298</a>
+                <span>Bogotá D.C., Colombia</span>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/in/erodriguezicg/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href="https://github.com/estebanrn5" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="mailto:erodriguez.icg@gmail.com">Escribirme ↗</a>
+            </div>
+        </div>
+        <div>
+            <div class="footer-box">
+                <span class="f-label">Coordenadas</span>
+                <p>4°35'56"N<br>74°04'51"W</p>
+                <span class="f-label">Base</span>
+                <p>Bogotá D.C., Colombia</p>
+            </div>
+        </div>
+    </div>
+    <div class="wrap footer-bottom">
+        <span>© <span id="year">2026</span> Jaime Esteban Rodríguez Niño</span>
+        <a href="#inicio">Volver arriba ↑</a>
+    </div>
+</footer>
+
+<a class="to-top" href="#inicio" aria-label="Volver arriba">↑</a>
+
+<script>
+    document.documentElement.classList.add('js');
+
+    // ---------- Acordeones ----------
+    function setPanel(button, open) {
+        var panel = document.getElementById(button.getAttribute('aria-controls'));
+        if (!panel) return;
+        var block = button.closest('.block');
+        button.setAttribute('aria-expanded', String(open));
+        panel.classList.toggle('open', open);
+        if (block) block.classList.toggle('open', open);
+        if ('inert' in panel) panel.inert = !open;
+    }
+
+    document.querySelectorAll('[data-toggle]').forEach(function (button) {
+        var panel = document.getElementById(button.getAttribute('aria-controls'));
+        if (panel && 'inert' in panel) panel.inert = true;
+        button.addEventListener('click', function () {
+            setPanel(button, button.getAttribute('aria-expanded') !== 'true');
+        });
+    });
+
+    // ---------- Historial ----------
+    var histBtn = document.querySelector('[data-history]');
+    if (histBtn) {
+        var histPanel = document.getElementById(histBtn.getAttribute('aria-controls'));
+        if (histPanel && 'inert' in histPanel) histPanel.inert = true;
+        histBtn.addEventListener('click', function () {
+            var open = histBtn.getAttribute('aria-expanded') !== 'true';
+            var btnIcon = histBtn.querySelector('.h-ic');
+            histBtn.setAttribute('aria-expanded', String(open));
+            histPanel.classList.toggle('open', open);
+            if ('inert' in histPanel) histPanel.inert = !open;
+            if (btnIcon) btnIcon.textContent = open ? '−' : '+';
+        });
+    }
+
+    // ---------- Abrir sección desde enlaces ----------
+    function openSection(id) {
+        var section = document.getElementById(id);
+        if (!section) return;
+        var button = section.querySelector('[data-toggle]');
+        if (button && button.getAttribute('aria-expanded') === 'false') {
+            setPanel(button, true);
+        }
+    }
+    document.querySelectorAll('[data-open]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            openSection(link.getAttribute('data-open'));
+        });
+    });
+
+    // ---------- Filtros del portafolio ----------
+    var filters = document.querySelectorAll('.filter');
+    filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var category = button.getAttribute('data-filter');
+            filters.forEach(function (other) {
+                other.classList.toggle('is-active', other === button);
+            });
+            document.querySelectorAll('.proj-wrap').forEach(function (item) {
+                var show = category === 'all' || item.getAttribute('data-category') === category;
+                item.hidden = !show;
+                if (show) {
+                    item.classList.remove('pop');
+                    void item.offsetWidth;
+                    item.classList.add('pop');
+                }
+            });
+        });
+    });
+
+    // Placeholders del portafolio
+    document.querySelectorAll('[data-soon]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+        });
+    });
+
+    // ---------- Consola de datos de la ficha ----------
+    var consoleBox = document.querySelector('.ficha-console');
+    if (consoleBox) {
+        var consoleTabs = Array.prototype.slice.call(consoleBox.querySelectorAll('.ctab'));
+        var consoleViews = Array.prototype.slice.call(consoleBox.querySelectorAll('.console-view'));
+        var footText = consoleBox.querySelector('[data-foot-text]');
+        var liveStatus = consoleBox.querySelector('[data-status]');
+        var viewLabels = { df: 'dataframe', json: 'JSON', stats: 'estadísticas' };
+        var viewFeet = {
+            df: '1 row × 5 columns · 34 ms',
+            json: '1 object · 5 keys · 28 ms',
+            stats: 'describe() · area_ha · 12 ms'
+        };
+        consoleTabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var name = tab.getAttribute('data-view');
+                consoleTabs.forEach(function (other) {
+                    var active = other === tab;
+                    other.classList.toggle('is-active', active);
+                    other.setAttribute('aria-pressed', String(active));
+                });
+                consoleViews.forEach(function (pane) {
+                    pane.classList.toggle('is-active', pane.getAttribute('data-view') === name);
+                });
+                if (footText) footText.textContent = viewFeet[name] || '';
+                if (liveStatus) liveStatus.textContent = 'Vista: ' + (viewLabels[name] || name);
+            });
+        });
+    }
+
+    // ---------- Menú móvil ----------
+    var burger = document.querySelector('.burger');
+    var nav = document.getElementById('nav');
+    if (burger && nav) {
+        burger.addEventListener('click', function () {
+            var open = burger.getAttribute('aria-expanded') !== 'true';
+            burger.setAttribute('aria-expanded', String(open));
+            burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            nav.classList.toggle('open', open);
+        });
+        nav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                burger.setAttribute('aria-expanded', 'false');
+                burger.setAttribute('aria-label', 'Abrir menú');
+                nav.classList.remove('open');
+            });
+        });
+    }
+
+    // ---------- Volver arriba + sombra barra ----------
+    var topButton = document.querySelector('.to-top');
+    function onScroll() {
+        if (topButton) topButton.classList.toggle('show', window.scrollY > 420);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ---------- Año ----------
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

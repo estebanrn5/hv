@@ -212,6 +212,42 @@
     .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
+    /* ---------- Selector de idioma ---------- */
+    .lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        flex: 0 0 auto;
+        margin-left: 6px;
+        padding: 3px;
+        background: var(--white);
+        color: var(--ink);
+        border: 2.5px solid var(--ink);
+        border-radius: 9px;
+        box-shadow: 3px 3px 0 var(--ink);
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .lang-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .lang-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .lang-opt {
+        padding: 5px 6px;
+        border-radius: 5px;
+        line-height: 1;
+        opacity: 0.45;
+        transition: background 0.15s, opacity 0.15s;
+    }
+    .lang-btn[data-lang="es"] [data-lang-opt="es"],
+    .lang-btn[data-lang="en"] [data-lang-opt="en"] {
+        background: var(--olive);
+        opacity: 1;
+    }
+    .lang-sep { font-size: 8px; opacity: 0.35; }
+
     /* ---------- Hero ---------- */
     .hero { padding: 52px 0 26px; position: relative; z-index: 1; overflow: hidden; }
     .hero-grid {
@@ -1306,7 +1342,9 @@
         .nav.open { display: flex; }
         .nav a { padding: 11px 8px; border-bottom: 1.5px dashed rgba(20, 24, 26, 0.2); border-radius: 0; }
         .nav a:last-child { border-bottom: 0; }
-        .burger { display: block; }
+        .burger { display: block; margin-left: 0; }
+        .lang-btn { margin-left: auto; }
+        .topbar-inner { gap: 10px; }
 
         .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
         .ficha { max-width: 480px; margin-inline: auto; transform: none; }
@@ -1408,6 +1446,11 @@
             <a href="#proyectos" data-open="proyectos"><span class="n">04</span>Proyectos</a>
             <a href="#habilidades" data-open="habilidades"><span class="n">05</span>Habilidades</a>
         </nav>
+        <button class="lang-btn" id="langToggle" type="button" data-lang="es" aria-label="Switch to English" title="Switch to English">
+            <span class="lang-opt" data-lang-opt="es">ES</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
         <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
             <span></span><span></span><span></span>
         </button>
@@ -2141,20 +2184,37 @@
 
     // ---------- Consola de datos de la ficha ----------
     var consoleBox = document.querySelector('.ficha-console');
+    var consoleTabs = [];
+    var consoleViews = [];
+    var footText = null;
+    var liveStatus = null;
+    var currentView = 'df';
+    var currentLang = 'es';
+    var viewLabels = {
+        es: { df: 'dataframe', json: 'JSON', stats: 'estadísticas' },
+        en: { df: 'dataframe', json: 'JSON', stats: 'statistics' }
+    };
+    var viewFeet = {
+        df: '1 row × 5 columns · 34 ms',
+        json: '1 object · 5 keys · 28 ms',
+        stats: 'describe() · area_ha · 12 ms'
+    };
+    function syncConsole() {
+        if (!consoleBox) return;
+        if (footText) footText.textContent = viewFeet[currentView] || '';
+        if (liveStatus) {
+            liveStatus.textContent = (currentLang === 'en' ? 'View: ' : 'Vista: ') + (viewLabels[currentLang][currentView] || currentView);
+        }
+    }
     if (consoleBox) {
-        var consoleTabs = Array.prototype.slice.call(consoleBox.querySelectorAll('.ctab'));
-        var consoleViews = Array.prototype.slice.call(consoleBox.querySelectorAll('.console-view'));
-        var footText = consoleBox.querySelector('[data-foot-text]');
-        var liveStatus = consoleBox.querySelector('[data-status]');
-        var viewLabels = { df: 'dataframe', json: 'JSON', stats: 'estadísticas' };
-        var viewFeet = {
-            df: '1 row × 5 columns · 34 ms',
-            json: '1 object · 5 keys · 28 ms',
-            stats: 'describe() · area_ha · 12 ms'
-        };
+        consoleTabs = Array.prototype.slice.call(consoleBox.querySelectorAll('.ctab'));
+        consoleViews = Array.prototype.slice.call(consoleBox.querySelectorAll('.console-view'));
+        footText = consoleBox.querySelector('[data-foot-text]');
+        liveStatus = consoleBox.querySelector('[data-status]');
         consoleTabs.forEach(function (tab) {
             tab.addEventListener('click', function () {
                 var name = tab.getAttribute('data-view');
+                currentView = name;
                 consoleTabs.forEach(function (other) {
                     var active = other === tab;
                     other.classList.toggle('is-active', active);
@@ -2163,8 +2223,7 @@
                 consoleViews.forEach(function (pane) {
                     pane.classList.toggle('is-active', pane.getAttribute('data-view') === name);
                 });
-                if (footText) footText.textContent = viewFeet[name] || '';
-                if (liveStatus) liveStatus.textContent = 'Vista: ' + (viewLabels[name] || name);
+                syncConsole();
             });
         });
     }
@@ -2172,18 +2231,29 @@
     // ---------- Menú móvil ----------
     var burger = document.querySelector('.burger');
     var nav = document.getElementById('nav');
+    function updateBurgerLabel() {
+        if (!burger) return;
+        var open = burger.getAttribute('aria-expanded') === 'true';
+        var label;
+        if (currentLang === 'en') {
+            label = open ? 'Close menu' : 'Open menu';
+        } else {
+            label = open ? 'Cerrar menú' : 'Abrir menú';
+        }
+        burger.setAttribute('aria-label', label);
+    }
     if (burger && nav) {
         burger.addEventListener('click', function () {
             var open = burger.getAttribute('aria-expanded') !== 'true';
             burger.setAttribute('aria-expanded', String(open));
-            burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
             nav.classList.toggle('open', open);
+            updateBurgerLabel();
         });
         nav.querySelectorAll('a').forEach(function (link) {
             link.addEventListener('click', function () {
                 burger.setAttribute('aria-expanded', 'false');
-                burger.setAttribute('aria-label', 'Abrir menú');
                 nav.classList.remove('open');
+                updateBurgerLabel();
             });
         });
     }
@@ -2199,6 +2269,306 @@
     // ---------- Año ----------
     var year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
+
+    // ---------- Idioma (ES / EN) ----------
+    var EN = {
+        "Esteban Rodríguez — Predial, Desarrollo, SIG & Datos": "Esteban Rodríguez — Cadastral, Development, GIS & Data",
+        "Saltar al contenido": "Skip to content",
+        "Gestión Predial": "Land Management",
+        "Desarrollo": "Development",
+        "Análisis de datos": "Data Analysis",
+        "SIG": "GIS",
+        "Docencia": "Teaching",
+        "Inicio": "Home",
+        "Experiencia": "Experience",
+        "Educación": "Education",
+        "Proyectos": "Projects",
+        "Habilidades": "Skills",
+        "Impulsando soluciones tecnológicas con mentalidad de crecimiento y mejora continua": "Driving technology solutions with a growth mindset and continuous improvement",
+        "Ingeniero Catastral y Geodesta": "Cadastral & Geodesy Engineer",
+        "Data & Desarrollo": "Data & Development",
+        "Especialista en Geomática": "Geomatics Specialist",
+        "Especialista en Ambiente y Desarrollo Local": "Environment & Local Development Specialist",
+        "Est. Máster en IA": "AI Master's Student",
+        "Ver experiencia": "View experience",
+        "// perfil": "// profile",
+        "Convierto información, bases de datos y flujos operativos en código,": "I turn information, databases, and operational workflows into code,",
+        "automatizaciones": "automations",
+        "y tableros de análisis útiles para la": "and analytical dashboards useful for",
+        "toma de decisiones en proyectos": "project decision-making",
+        ". Mi enfoque une la gestión predial, los Sistemas de Información Geográfica (SIG), el análisis de datos,": ". My approach combines land management, Geographic Information Systems (GIS), data analysis,",
+        "la tecnología": "technology",
+        "y el desarrollo con un sentido práctico, eficiente y orientado a resultados.": "and development with a practical, efficient, results-oriented mindset.",
+        "He trabajado en análisis de información geográfica, gestión predial e inmobiliaria, actualización catastral y coordinación técnica en": "I have worked in geographic information analysis, land and real estate management, cadastral updating, and technical coordination on",
+        "proyectos del sector Oil & Gas e infraestructura": "Oil & Gas and infrastructure projects",
+        ". Paralelamente, he integrado el desarrollo, la automatización y la administración de bases de datos en los flujos de trabajo, y he compartido mi experiencia como docente universitario e instructor en áreas de SIG y programación.": ". In parallel, I have integrated development, automation, and database administration into workflows, and I have shared my experience as a university lecturer and instructor in GIS and programming.",
+        "Ficha predial": "Property Record",
+        "PREDIO 001": "PARCEL 001",
+        "ÁREA 3.2 ha": "AREA 3.2 ha",
+        "Rol": "Role",
+        "Ing. Catastral & Geodesta": "Cadastral & Geodesy Eng.",
+        "Zona": "Zone",
+        "Enfoque": "Focus",
+        "Catastro · SIG · Datos": "Cadastre · GIS · Data",
+        "Estado": "Status",
+        "● Activo": "● Active",
+        "// mismo predio, otra vista": "// same parcel, another view",
+        "consulta.ipynb": "query.ipynb",
+        "id area_ha crs vert estado": "id area_ha crs vert status",
+        "0 001 3.2 9377 9 activo": "0 001 3.2 9377 9 active",
+        "\"estado\":\"activo\"}": "\"status\":\"active\"}",
+        "Vista: dataframe": "View: dataframe",
+        "// stack de trabajo": "// work stack",
+        "Datos → mapas → decisiones.": "Data → maps → decisions.",
+        "años de experiencia": "years of experience",
+        "títulos de posgrado (dos finalizados, uno en curso)": "graduate degrees (two completed, one in progress)",
+        "Posgrado, cursos especializados": "Graduate courses, specialized training",
+        "Integral": "End-to-End",
+        "Gestión predial, SIG, Datos y Desarrollo": "Land management, GIS, Data & Development",
+        "Índice": "Index",
+        "01 · Experiencia": "01 · Experience",
+        "02 · Docencia": "02 · Teaching",
+        "03 · Educación": "03 · Education",
+        "04 · Proyectos": "04 · Projects",
+        "05 · Habilidades": "05 · Skills",
+        "Trayectoria": "Career",
+        "Experiencia Profesional": "Professional Experience",
+        "Múltiples roles estratégicos": "Multiple strategic roles",
+        "Actual": "Current",
+        "Experto en Desarrollo / TI & Data": "Development / IT & Data Expert",
+        "Konfirma SAS · Depto. Tierras ECP": "Konfirma SAS · ECP Land Department",
+        "Enero 2026 — Actualidad": "January 2026 — Present",
+        "Administración de bases de datos, análisis de datos con tableros, optimización con Python, pruebas funcionales y estrategias tecnológicas.": "Database administration, dashboard-based data analysis, Python optimization, functional testing, and technology strategies.",
+        "TI & Data": "IT & Data",
+        "Enero 2025 — Diciembre 2025": "January 2025 — December 2025",
+        "Febrero 2024 — Enero 2025": "February 2024 — January 2025",
+        "Experto en Diseño SIG": "GIS Design Expert",
+        "INGICAT S.A.S. · Plan Mejora Catastro ECP": "INGICAT S.A.S. · ECP Cadastre Improvement Plan",
+        "Febrero 2023 — Diciembre 2023": "February 2023 — December 2023",
+        "Dirección de equipo, planes de trabajo, flujos técnicos, análisis de información geográfica y modelos de automatización.": "Team leadership, work plans, technical workflows, geographic information analysis, and automation models.",
+        "Especialista SIG — Derechos Claros ECP": "GIS Specialist — Derechos Claros ECP",
+        "Septiembre 2022 — Diciembre 2022": "September 2022 — December 2022",
+        "Profesional SIG — Mant. Mayores Barrancabermeja ECP": "GIS Professional — Major Maintenance Barrancabermeja ECP",
+        "Enero 2023 — Febrero 2023 · Julio 2022 — Agosto 2022": "January 2023 — February 2023 · July 2022 — August 2022",
+        "Análisis espacial, bases de datos espaciales, diagnósticos catastrales, productos SIG y reportes gráficos.": "Spatial analysis, spatial databases, cadastral diagnostics, GIS products, and graphic reports.",
+        "Coordinación": "Coordination",
+        "Coordinador Técnico — Saneamiento Derechos Inmobiliarios": "Technical Coordinator — Real Estate Rights Regularization",
+        "Julio 2021 — Agosto 2022": "July 2021 — August 2022",
+        "Manejo de personal, diagnósticos inmobiliarios, saneamiento jurídico-técnico y scripts Python.": "Personnel management, real estate diagnostics, legal-technical regularization, and Python scripts.",
+        "Campo": "Field",
+        "Supervisor de Tierras — Diagnósticos Jurídicos": "Land Supervisor — Legal Diagnostics",
+        "Enero 2021 — Junio 2021": "January 2021 — June 2021",
+        "Diagnósticos inmobiliarios, visitas de campo, administración de bases de datos geográficas y scripts Python.": "Real estate diagnostics, field visits, geographic database administration, and Python scripts.",
+        "Ver historial profesional anterior (2014–2020)": "View earlier professional history (2014–2020)",
+        "07 cargos": "07 positions",
+        "Editor Geográfico": "Geographic Editor",
+        "Agosto 2020 — Diciembre 2020": "August 2020 — December 2020",
+        "Edición y depuración de información vectorial (catastral), pre-calificación predial y procesamiento de información geográfica.": "Editing and cleansing of vector (cadastral) data, preliminary property assessment, and geographic information processing.",
+        "Gestión": "Management",
+        "Profesional Gestión Inmobiliaria": "Real Estate Management Professional",
+        "Septiembre 2019 — Julio 2020": "September 2019 — July 2020",
+        "Análisis jurídico-catastral, sísmica, formalización de terceros y desarrollo de acciones jurídico-catastrales.": "Legal-cadastral analysis, seismic activities, third-party formalization, and development of legal-cadastral actions.",
+        "Profesional SIG — Saneamiento Casanare": "GIS Professional — Casanare Regularization",
+        "Abril 2018 — Septiembre 2019": "April 2018 — September 2019",
+        "Análisis espacial (ECOGEOS), saneamiento jurídico-catastral en Casanare y elaboración de productos SIG.": "Spatial analysis (ECOGEOS), legal-cadastral regularization in Casanare, and preparation of GIS products.",
+        "Profesional SIG — Diagnósticos Gasoducto Opón": "GIS Professional — Opón Pipeline Diagnostics",
+        "Octubre 2017 — Febrero 2018": "October 2017 — February 2018",
+        "Análisis espacial, desarrollo de diagnósticos catastrales y elaboración de productos SIG.": "Spatial analysis, development of cadastral diagnostics, and preparation of GIS products.",
+        "Profesional Gestión Inmobiliaria — Sísmica 2D/3D": "Real Estate Management Professional — 2D/3D Seismic",
+        "Mayo 2016 — Agosto 2017": "May 2016 — August 2017",
+        "Análisis cartográfico y catastral, contratos de servidumbre transitoria e informes diarios con mapas y estadísticas.": "Cartographic and cadastral analysis, temporary easement contracts, and daily reports with maps and statistics.",
+        "Auxiliar SIG — Estudios de Amenaza": "GIS Assistant — Hazard Studies",
+        "Mayo 2015 — Diciembre 2015": "May 2015 — December 2015",
+        "Análisis de imágenes satelitales, optimización con programación y creación de metadatos.": "Satellite image analysis, programming-based optimization, and metadata creation.",
+        "Avalúos": "Appraisals",
+        "Avalúador": "Appraiser",
+        "Mayo 2014 — Agosto 2014": "May 2014 — August 2014",
+        "Visitas técnicas a inmuebles, estudio de títulos e informes de avalúos.": "Technical property inspections, title studies, and appraisal reports.",
+        "Aula & territorio": "Classroom & Territory",
+        "Posgrados, cursos especializados y ponencias": "Graduate courses, specialized training, and talks",
+        "Docente": "Lecturer",
+        "Docente — Fotogrametría Digital": "Lecturer — Digital Photogrammetry",
+        "Junio 2026 — Julio 2026 · Esp. en SIG": "June 2026 — July 2026 · GIS Specialization",
+        "Instructor — Python Aplicado a los SIG": "Instructor — Python Applied to GIS",
+        "Noviembre 2023 — Diciembre 2023": "November 2023 — December 2023",
+        "Ponente": "Speaker",
+        "Ponente — Análisis de Datos Espaciales": "Speaker — Spatial Data Analysis",
+        "Diciembre 2023 · Semana de Innovación": "December 2023 · Innovation Week",
+        "Temas de enseñanza": "Teaching Topics",
+        "Fotogrametría Digital": "Digital Photogrammetry",
+        "Python para SIG": "Python for GIS",
+        "Análisis Espacial SQL": "SQL Spatial Analysis",
+        "Sistemas de Información Geográfica": "Geographic Information Systems",
+        "Ponencias": "Talks",
+        "“Análisis de Datos Espaciales: SQL y los SIG”": "“Spatial Data Analysis: SQL and GIS”",
+        "— presentada en la Semana de Innovación de la Fundación Universitaria Compensar (diciembre 2023).": "— presented at Innovation Week at Fundación Universitaria Compensar (December 2023).",
+        "Formación": "Education",
+        "Educación y Certificaciones": "Education & Certifications",
+        "4 títulos formales · Diferentes certificaciones y cursos": "4 formal degrees · Various certifications and courses",
+        "Máster en Innovación y Transformación Empresarial con IA": "Master's in Business Innovation & Transformation with AI",
+        "EN": "IN",
+        "CURSO": "PROGRESS",
+        "Proyecto grado: Desarrollo Geoportal Web con herramientas libres — Puerto Boyacá.": "Thesis: Web Geoportal Development with Open-Source Tools — Puerto Boyacá.",
+        "Proyecto grado: Análisis desarrollo sostenible frente al impacto de Transmilenio.": "Thesis: Sustainable Development Analysis of the Impact of Transmilenio.",
+        "Proyecto grado: Clasificación de imágenes satelitales por texturas. Monitor académico de fotogrametría.": "Thesis: Texture-Based Classification of Satellite Images. Academic teaching assistant in photogrammetry.",
+        "Certificaciones y cursos": "Certifications & Courses",
+        "Ciencia de Datos": "Data Science",
+        "Reconocedor Predial": "Cadastral Recognizer",
+        "Diplomado en SIG": "GIS Diploma",
+        "SENA Virtual y otros": "SENA Virtual & others",
+        "Java · AutoCAD 2D · Excel · Access · Seguridad y Salud Ocupacional": "Java · AutoCAD 2D · Excel · Access · Occupational Health & Safety",
+        "En una línea": "In a Nutshell",
+        "Curiosidad constante y aprendizaje continuo, combinando la formación permanente con la aplicación práctica en cada proyecto": "Constant curiosity and continuous learning, combining ongoing education with practical application in every project.",
+        "Cosas que he construido": "Things I've Built",
+        "3 publicados": "3 published",
+        "Todos": "All",
+        "Visores SIG": "GIS Viewers",
+        "Observatorio Deportivo · Antioquia": "Sports Observatory · Antioquia",
+        "Tablero interactivo con datos abiertos (2021–2025) de los Juegos Deportivos Institucionales Departamentales: filtros por año, etapa y género, gráficos, ranking y descarga CSV.": "Interactive dashboard with open data (2021–2025) from the Institutional Departmental Sports Games: filters by year, stage, and gender, charts, ranking, and CSV download.",
+        "Datos abiertos": "Open Data",
+        "Ver dashboard ↗": "View dashboard ↗",
+        "en vivo": "live",
+        "Visor SIG": "GIS Viewer",
+        "Visor de Peajes de Colombia": "Colombia Toll Road Viewer",
+        "Visor geográfico de los peajes de la Red Vial Nacional: filtros por administrador, territorial y tarifa, agrupación de puntos, capas y ficha por peaje.": "Geographic viewer of tolls on the National Road Network: filters by operator, region, and rate, point clustering, layers, and a profile per toll.",
+        "Ver visor ↗": "Open viewer ↗",
+        "Segmentación de datos con Machine Learning": "Data Segmentation with Machine Learning",
+        "Notebook en Google Colab con un ejercicio de segmentación de datos aplicando técnicas de Machine Learning.": "Google Colab notebook with a data segmentation exercise applying Machine Learning techniques.",
+        "Segmentación": "Segmentation",
+        "Ver notebook ↗": "View notebook ↗",
+        "Caja de herramientas": "Toolbox",
+        "habilidades duras y blandas": "hard and soft skills",
+        "Desarrollo y Programación": "Development & Programming",
+        "Automatización": "Automation",
+        "Catastro e Inmobiliario": "Cadastre & Real Estate",
+        "Derechos Inmobiliarios": "Real Estate Rights",
+        "Saneamiento Catastral": "Cadastral Regularization",
+        "Diagnósticos Jurídicos": "Legal Diagnostics",
+        "Geomática y SIG": "Geomatics & GIS",
+        "Geoportales Web": "Web Geoportals",
+        "Análisis Espacial": "Spatial Analysis",
+        "Metadatos": "Metadata",
+        "Gestión de Datos": "Data Management",
+        "Bases de Datos Espaciales": "Spatial Databases",
+        "Administración de BD": "Database Administration",
+        "Análisis de Datos": "Data Analysis",
+        "Tableros de Control": "Dashboards",
+        "Docencia Universitaria": "University Teaching",
+        "Capacitación Técnica": "Technical Training",
+        "Habilidades Blandas": "Soft Skills",
+        "Liderazgo": "Leadership",
+        "Trabajo en Equipo": "Teamwork",
+        "Comunicación Asertiva": "Assertive Communication",
+        "Resolución de Problemas": "Problem Solving",
+        "// contacto": "// contact",
+        "¿Construimos": "Shall we build",
+        "algo": "something",
+        "Ingeniería · Datos · Código · Docencia": "Engineering · Data · Code · Teaching",
+        "Escribirme ↗": "Email me ↗",
+        "Coordenadas": "Coordinates",
+        "Volver arriba ↑": "Back to top ↑",
+        "Proyectos de Jaime Esteban Rodríguez Niño: Ingeniero Catastral y Geodesta, especialista en Geomática, SIG, análisis de datos, desarrollo y docencia.": "Projects by Jaime Esteban Rodríguez Niño: Cadastral and Geodesy Engineer, specialist in Geomatics, GIS, data analysis, development, and teaching.",
+        "Jaime Esteban Rodríguez Niño — Catastro, SIG & Datos": "Jaime Esteban Rodríguez Niño — Cadastre, GIS & Data",
+        "Catastro, SIG, datos y código. Proyectos profesionales de Jaime Esteban Rodríguez Niño.": "Cadastre, GIS, data, and code. Professional projects by Jaime Esteban Rodríguez Niño.",
+        "Navegación principal": "Main navigation",
+        "Abrir menú": "Open menu",
+        "Ficha predial y registro de datos": "Property record and data log",
+        "Mapa decorativo de un predio": "Decorative map of a property",
+        "Vista de los datos": "Data view",
+        "Índice de secciones": "Section index",
+        "Filtrar proyectos por categoría": "Filter projects by category",
+        "Volver arriba": "Back to top"
+    };
+    var langToggle = document.getElementById('langToggle');
+    var textEntries = [];
+    var attrEntries = [];
+    var titleOriginal = document.title;
+
+    function normalizeText(value) {
+        return value.replace(/\s+/g, ' ').trim();
+    }
+
+    function translateValue(original, lang) {
+        if (lang !== 'en') return original;
+        var leading = original.match(/^\s*/)[0];
+        var trailing = original.match(/\s*$/)[0];
+        var core = original.slice(leading.length, original.length - trailing.length);
+        if (!core) return original;
+        var key = normalizeText(core);
+        if (Object.prototype.hasOwnProperty.call(EN, key)) {
+            return leading + EN[key] + trailing;
+        }
+        return original;
+    }
+
+    (function collectTranslatables() {
+        var skipTags = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (node) {
+                var parent = node.parentNode;
+                if (!parent || skipTags[parent.nodeName]) return NodeFilter.FILTER_REJECT;
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+        var node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.trim()) {
+                textEntries.push({ node: node, original: node.nodeValue });
+            }
+        }
+        var attrNames = ['aria-label', 'title', 'alt', 'placeholder', 'content'];
+        var elements = document.querySelectorAll('body *, head meta');
+        Array.prototype.forEach.call(elements, function (el) {
+            attrNames.forEach(function (name) {
+                if (!el.hasAttribute(name)) return;
+                var value = el.getAttribute(name);
+                if (!value || !value.trim()) return;
+                if (name === 'content') {
+                    var metaKey = (el.getAttribute('name') || el.getAttribute('property') || '').toLowerCase();
+                    if (metaKey !== 'description' && metaKey !== 'og:title' && metaKey !== 'og:description') return;
+                }
+                attrEntries.push({ el: el, name: name, original: value });
+            });
+        });
+    })();
+
+    function applyLang(lang) {
+        currentLang = lang;
+        textEntries.forEach(function (entry) {
+            entry.node.nodeValue = translateValue(entry.original, lang);
+        });
+        attrEntries.forEach(function (entry) {
+            entry.el.setAttribute(entry.name, translateValue(entry.original, lang));
+        });
+        document.title = translateValue(titleOriginal, lang);
+        document.documentElement.setAttribute('lang', lang);
+        if (langToggle) {
+            langToggle.setAttribute('data-lang', lang);
+            var action = lang === 'es' ? 'Switch to English' : 'Cambiar a español';
+            langToggle.setAttribute('aria-label', action);
+            langToggle.setAttribute('title', action);
+        }
+        syncConsole();
+        updateBurgerLabel();
+        try {
+            localStorage.setItem('hv-lang', lang);
+        } catch (err) {}
+    }
+
+    if (langToggle) {
+        langToggle.addEventListener('click', function () {
+            applyLang(currentLang === 'es' ? 'en' : 'es');
+        });
+    }
+
+    var initialLang = 'es';
+    try {
+        var storedLang = localStorage.getItem('hv-lang');
+        if (storedLang === 'en' || storedLang === 'es') initialLang = storedLang;
+    } catch (err) {}
+    var urlLang = /[?&]lang=(en|es)(?:&|$)/i.exec(window.location.search);
+    if (urlLang) initialLang = urlLang[1].toLowerCase();
+    applyLang(initialLang);
 </script>
 </body>
 </html>
